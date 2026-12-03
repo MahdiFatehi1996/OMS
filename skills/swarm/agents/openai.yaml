@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm"
+  short_description: "Implement the result of /spec and /tickets in code."
+policy:
+  allow_implicit_invocation: false

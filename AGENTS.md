@@ -1,0 +1,28 @@
+# skills
+
+A public collection of agent skills. `README.md` is the catalogue and the install guide; this file is the contract for working on the repo.
+
+## Repo conventions
+
+- **One skill per folder.** `skills/<name>/SKILL.md`, never nested deeper. Harnesses and users copy single folders.
+- **Name equals folder.** The frontmatter `name` and the folder name must agree.
+- **Invocation is deliberate.** `disable-model-invocation: true` means user-invoked: only a human can start it. Omit it for model-invoked skills. `agents/openai.yaml` mirrors the choice for Codex with `policy.allow_implicit_invocation`.
+- **Dependencies are tool calls, not paths.** Another skill is reached with `Call the Skill tool with "name"` (twice, for two names). Never link into another skill's folder.
+- **Self-contained.** Assets, templates, and formats live inside the skill's own folder.
+- **ub-mode is inlined twice.** `skills/build` and `skills/swarm` both carry the quality gates; edit both or neither.
+- **No packaging layer.** No plugin manifests, no `package.json`, no install script. Installation is copying a folder.
+- **Attribution is a file.** `LICENSE`, `NOTICE`, and `UPSTREAM.md` record provenance; update them when vendoring or replacing an upstream skill.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues at MahdiFatehi1996/skills, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five canonical labels: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root GLOSSARY.md + docs/adr/. See `docs/agents/domain.md`.
