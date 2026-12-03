@@ -1,4 +1,4 @@
-# oms
+# OMS
 
 A public collection of agent skills. `README.md` is the catalogue and the install guide; this file is the contract for working on the repo.
 
