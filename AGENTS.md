@@ -17,7 +17,7 @@ A public collection of agent skills. `README.md` is the catalogue and the instal
 
 ### Issue tracker
 
-Issues live in GitHub Issues at MahdiFatehi1996/oms, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues at MahdiFatehi1996/OMS, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

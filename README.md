@@ -19,15 +19,15 @@ It started as a personal toolkit. It works better for me than either source alon
 `npx skills` installs from this repository directly. It adds no package or plugin.
 
 ```bash
-npx skills@latest add MahdiFatehi1996/oms
+npx skills@latest add MahdiFatehi1996/OMS
 ```
 
 It detects your agents and asks which skills to install. To target one:
 
 ```bash
-npx skills@latest add MahdiFatehi1996/oms -a claude-code
-npx skills@latest add MahdiFatehi1996/oms -a codex
-npx skills@latest add MahdiFatehi1996/oms -a cursor
+npx skills@latest add MahdiFatehi1996/OMS -a claude-code
+npx skills@latest add MahdiFatehi1996/OMS -a codex
+npx skills@latest add MahdiFatehi1996/OMS -a cursor
 ```
 
 Add `-g` to install for the user instead of the project, or `--skill <name>` to install one skill. `npx skills@latest update` updates installed skills; re-run `add` to pick up new ones.
@@ -37,7 +37,7 @@ Add `-g` to install for the user instead of the project, or `--skill <name>` to 
 A skill is a folder containing a `SKILL.md`. Copy the folder into the skills directory your agent reads.
 
 ```bash
-git clone https://github.com/MahdiFatehi1996/oms.git
+git clone https://github.com/MahdiFatehi1996/OMS.git
 cp -r skills/build ~/.claude/skills/build
 ```
 
@@ -52,7 +52,7 @@ cp -r skills/build ~/.claude/skills/build
 Use whichever directory your harness scans; the folder shape is the contract. You can also point an agent at the raw file:
 
 ```text
-https://raw.githubusercontent.com/MahdiFatehi1996/oms/main/skills/build/SKILL.md
+https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/build/SKILL.md
 ```
 
 The repository ships no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works.
