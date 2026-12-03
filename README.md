@@ -6,17 +6,11 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [uncl
 
 ## Why this repo
 
-I built `oms` for my daily embedded work, so a colleague can install it and run the same process I do.
+I built this for my own embedded work. The test is whether a colleague can install it and work the way I do.
 
-It joins two halves that are usually separate:
+Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `build` and `swarm`. I put both under one flow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
 
-- **mattpocock/skills** supplies the front half: the interview, spec, tickets, and the workflow that keeps the agent aligned before code exists.
-- **unclebob/ub-mode** supplies the back half: the quality gates that keep the code worth reviewing. `oms` inlines them into `build` and `swarm`.
-- **`oms` supplies the seam**: `mf-mode` runs the phases in order, `review` checks standards and spec, `retro` turns corrections into environment changes, and `perfect-comments` removes commentary that has stopped carrying information.
-
-For my work, that combination produces better results than either source alone. Matt's repo gets the conversation and the plan. ub-mode gets disciplined code. `oms` runs both under one coordinator and feeds what went wrong back into the next run.
-
-The embedded layer is the reason the repo exists. The general skills are the base. Target builds, on-target verification, resource budgets, interrupt safety, and generated-code boundaries are the part I am adding from real projects, not borrowing.
+It started as a personal toolkit. It works better for me than either source alone, so I'm sharing it.
 
 ## Install
 
