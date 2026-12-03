@@ -38,7 +38,7 @@ This is a standalone derivative, not a GitHub fork. The renames make automated u
 ## Structural changes
 
 - **Flat tree.** Everything lives at `skills/<name>/SKILL.md`, not under `engineering/` or `productivity/`. Harnesses that scan one level under a skills root, and users who copy a single folder, both need the flat shape.
-- **No packaging layer.** No `.claude-plugin/`, no `.omp-plugin/`, no `package.json`, no install script. Install is a folder copy; see the README.
+- **No packaging layer.** No `.claude-plugin/`, no `.omp-plugin/`, no `package.json`, no install script. Install is a folder copy or `npx skills`; see the README.
 - **ub-mode inlined.** `skills/build` and `skills/swarm` carry the ub-mode gates in their own bodies, per the choice to keep installs dependency-free. The two copies must be edited together; the UML viewer is excluded.
 - **`mf-mode` added.** New, not upstream: an optional user-invoked coordinator over the main flow.
 - **`perfect-comments` added.** New, not upstream: turns Matt Pocock's 20 November 2026 comment-audit prompt into a repeatable skill. See `skills/perfect-comments/CREDITS.md`.

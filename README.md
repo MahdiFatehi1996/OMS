@@ -6,6 +6,26 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [uncl
 
 ## Install
 
+### With npx
+
+`npx skills` installs from this repository directly. It adds no package or plugin.
+
+```bash
+npx skills@latest add MahdiFatehi1996/oms
+```
+
+It detects your agents and asks which skills to install. To target one:
+
+```bash
+npx skills@latest add MahdiFatehi1996/oms -a claude-code
+npx skills@latest add MahdiFatehi1996/oms -a codex
+npx skills@latest add MahdiFatehi1996/oms -a cursor
+```
+
+Add `-g` to install for the user instead of the project, or `--skill <name>` to install one skill. `npx skills@latest update` updates installed skills; re-run `add` to pick up new ones.
+
+### By copying
+
 A skill is a folder containing a `SKILL.md`. Copy the folder into the skills directory your agent reads.
 
 ```bash
@@ -27,7 +47,7 @@ Use whichever directory your harness scans; the folder shape is the contract. Yo
 https://raw.githubusercontent.com/MahdiFatehi1996/oms/main/skills/build/SKILL.md
 ```
 
-No plugin, npm package, or installer.
+The repository ships no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works.
 
 ## Setup
 
