@@ -1,4 +1,4 @@
-# skills
+# oms
 
 A public collection of agent skills. `README.md` is the catalogue and the install guide; this file is the contract for working on the repo.
 
@@ -17,7 +17,7 @@ A public collection of agent skills. `README.md` is the catalogue and the instal
 
 ### Issue tracker
 
-Issues live in GitHub Issues at MahdiFatehi1996/skills, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues at MahdiFatehi1996/oms, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

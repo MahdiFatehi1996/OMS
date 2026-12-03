@@ -1,4 +1,4 @@
-# Skills
+# Oh My Skills
 
 Engineering skills for coding agents: sharpen the problem in an interview, write the spec, slice it into tickets, build test-first under quality gates, review, then retro the environment.
 
@@ -9,7 +9,7 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [uncl
 A skill is a folder containing a `SKILL.md`. Copy the folder into the skills directory your agent reads.
 
 ```bash
-git clone https://github.com/MahdiFatehi1996/skills.git
+git clone https://github.com/MahdiFatehi1996/oms.git
 cp -r skills/build ~/.claude/skills/build
 ```
 
@@ -24,7 +24,7 @@ cp -r skills/build ~/.claude/skills/build
 Use whichever directory your harness scans; the folder shape is the contract. You can also point an agent at the raw file:
 
 ```text
-https://raw.githubusercontent.com/MahdiFatehi1996/skills/main/skills/build/SKILL.md
+https://raw.githubusercontent.com/MahdiFatehi1996/oms/main/skills/build/SKILL.md
 ```
 
 No plugin, npm package, or installer.
