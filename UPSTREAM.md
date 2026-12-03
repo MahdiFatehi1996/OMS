@@ -41,6 +41,7 @@ This is a standalone derivative, not a GitHub fork. The renames make automated u
 - **No packaging layer.** No `.claude-plugin/`, no `.omp-plugin/`, no `package.json`, no install script. Install is a folder copy; see the README.
 - **ub-mode inlined.** `skills/build` and `skills/swarm` carry the ub-mode gates in their own bodies, per the choice to keep installs dependency-free. The two copies must be edited together; the UML viewer is excluded.
 - **`mf-mode` added.** New, not upstream: an optional user-invoked coordinator over the main flow.
+- **`perfect-comments` added.** New, not upstream: turns Matt Pocock's 20 November 2026 comment-audit prompt into a repeatable skill. See `skills/perfect-comments/CREDITS.md`.
 - **Prose renames.** Every `/old-name` trigger, `Skill tool` call, and cross-skill reference was rewritten to the new name. Titles and Codex display names were updated; attribution links to the smart-zone concept were kept.
 - **Repo conventions ported into this repo itself.** `setup`'s output (tracker, labels, domain docs) is applied here so the repo's own `AGENTS.md` describes the same pipeline it ships.
 

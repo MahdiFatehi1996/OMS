@@ -60,6 +60,7 @@ A starting situation that generates work, then merges onto the main flow.
 Not feature work, just upkeep.
 
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/documented-interview`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/perfect-comments`** audits the comments themselves: delete tautologies and stale notes, turn excuses into issues, move durable decisions into ADRs, and keep the **contract** comments code cannot replace. It finishes with a ratchet so new comments must earn their place, and leaves a repo-local `/delete-comment` skill for the next pass. Reach for it when comments have become narration, or when a codebase has never had a comment policy.
 
 ## Vocabulary underneath
 

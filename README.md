@@ -68,6 +68,7 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 | `build`* | Build one ticket, test-first, under the ub-mode gates |
 | `swarm`* | Build a spec with parallel implementers on one branch |
 | `review` | Standards and Spec review over a fixed point |
+| `perfect-comments`* | Audit comments, ratchet the rest, and leave a repo-local delete skill |
 | `retro`* | Retro the agent environment, not the code |
 | `tdd` | Red-green-refactor reference |
 | `pr` | PR body with the smallest useful evidence |
