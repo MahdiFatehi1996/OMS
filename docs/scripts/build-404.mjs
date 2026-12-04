@@ -2,10 +2,12 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_URL,
   OG_IMAGE_WIDTH,
   SITE_BASE,
+  SITE_LANG,
   SITE_NAME,
   siteUrl,
 } from './site.mjs'
@@ -34,7 +36,7 @@ const description =
 const url = siteUrl('404')
 
 const html = `<!DOCTYPE html>
-<html lang="en-US">
+<html lang="${SITE_LANG}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -52,11 +54,13 @@ const html = `<!DOCTYPE html>
     <meta property="og:image" content="${OG_IMAGE_URL}">
     <meta property="og:image:width" content="${OG_IMAGE_WIDTH}">
     <meta property="og:image:height" content="${OG_IMAGE_HEIGHT}">
+    <meta property="og:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}">
     <meta property="og:site_name" content="${escapeHtml(SITE_NAME)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtml(title)} | ${escapeHtml(SITE_NAME)}">
     <meta name="twitter:description" content="${escapeHtml(description)}">
     <meta name="twitter:image" content="${OG_IMAGE_URL}">
+    <meta name="twitter:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}">
     <style>
       :root {
         color-scheme: light dark;
