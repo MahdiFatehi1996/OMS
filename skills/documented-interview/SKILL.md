@@ -10,4 +10,10 @@ When either skill has a question for the user, put it through the harness's inte
 
 ## Stop at the interview
 
-The interview is the whole job; the only artifact you write beyond the shared understanding is the GLOSSARY/ADR updates. When you reach it, stop and wait. Do not start `spec`, `tickets`, or `build` on your own: do not call them, and do not print their commands as the obvious next step. Move on only when the user says to, in whatever words: "write the spec", "make tickets", "jump to build".
+The interview is the whole job; the only artifact you write beyond the shared understanding is the GLOSSARY/ADR updates. Reaching it is the boundary: do not call `spec`, `tickets`, or `build`, and do not begin their work yourself.
+
+Close with one explicit question, naming the best next step:
+
+> Shared understanding reached; GLOSSARY and ADRs are up to date. Best next step: `/spec`, which turns this thread into a spec on the tracker. Proceed, adjust something, or stop?
+
+Put it through the interactive question capability when available, and wait. Start the next skill only when the user says to, in whatever words: "write the spec", "make tickets", "jump to build".

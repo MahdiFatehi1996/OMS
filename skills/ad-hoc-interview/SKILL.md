@@ -10,4 +10,10 @@ When you have a question for the user, put it through the harness's interactive 
 
 ## Stop at the interview
 
-The interview is the whole job. When you reach a shared understanding, stop and wait. Do not start `spec`, `tickets`, or `build` on your own: do not call them, and do not print their commands as the obvious next step. Move on only when the user says to, in whatever words: "write the spec", "make tickets", "jump to build".
+The interview is the whole job. When you reach a shared understanding, stop and wait: do not call `spec`, `tickets`, or `build`, and do not begin their work yourself.
+
+Close with one explicit question, naming the best next step:
+
+> Shared understanding reached. Best next step: `/spec`, which turns this thread into a spec on the tracker; if a working directory now exists, `/documented-interview` first. Proceed, adjust something, or stop?
+
+Put it through the interactive question capability when available, and wait. Start the next skill only when the user says to, in whatever words: "write the spec", "make tickets", "jump to build".

@@ -106,4 +106,10 @@ In either form, avoid specific file paths or code snippets: they go stale fast. 
 
 ## Stop at the tickets
 
-Publishing the tickets ends the job. Do not start `build` on your own: do not call it, and do not print its command as the obvious next step. Move on only when the user says to, in whatever words: "build ticket 01", "jump to build".
+Publishing the tickets ends the job. Do not start `build` yourself.
+
+Close with one explicit question, naming the best next step:
+
+> Tickets published. Best next step: `/build` on the first ready ticket — ticket 01, or whichever has no open blockers. Start it, adjust the breakdown, or stop?
+
+Put it through the interactive question capability when available, and wait. Start `build` only when the user says to, in whatever words: "build ticket 01", "jump to build".

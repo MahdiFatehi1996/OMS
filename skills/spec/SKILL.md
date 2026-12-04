@@ -76,4 +76,10 @@ Any further notes about the feature.
 
 ## Stop at the spec
 
-Publishing the spec ends the job. Do not create tickets or start `build` on your own: do not call them, and do not print their commands as the obvious next step. Move on only when the user says to, in whatever words: "make tickets", "jump to build".
+Publishing the spec ends the job. Do not create tickets or start `build` yourself.
+
+Close with one explicit question, naming the best next step:
+
+> Spec published. Best next step: `/tickets`, which splits it into tracer-bullet tickets with their blocking edges; `/build` directly only if it is a single small change. Proceed, adjust the spec, or stop?
+
+Put it through the interactive question capability when available, and wait. Start the next step only when the user says to, in whatever words: "make tickets", "jump to build".
