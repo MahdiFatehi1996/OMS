@@ -1,3 +1,0 @@
-interface:
-  display_name: "Embedded Interrupts"
-  short_description: "ISRs, priorities, and latency"

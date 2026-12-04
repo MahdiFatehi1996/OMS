@@ -1,3 +1,0 @@
-interface:
-  display_name: "Embedded Peripherals"
-  short_description: "Buses, DMA, buffers, and storage"
