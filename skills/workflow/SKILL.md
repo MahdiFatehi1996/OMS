@@ -36,7 +36,7 @@ Run one phase at a time. At the end of each phase, print a checkpoint of at most
 - what the next phase will do,
 - what would change if the user chose differently.
 
-Then ask: continue, adjust, or stop. Wait for an answer. Never advance on your own. A phase reporting back is not permission for the next one: `/spec` done does not authorize `/tickets`, `/tickets` done does not authorize `/build`, and `review` done does not authorize `/retro`.
+Then ask: continue, adjust, or stop. Put that question through the harness's interactive question capability when available (an `ask` tool, a form, a multiple-choice prompt): one form, the three choices, free text for an adjustment. Fall back to plain text only when the harness offers none. Wait for an answer. Never advance on your own. A phase reporting back is not permission for the next one: `/spec` done does not authorize `/tickets`, `/tickets` done does not authorize `/build`, and `review` done does not authorize `/retro`.
 
 ## Calling phases
 
