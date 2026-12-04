@@ -87,9 +87,11 @@ PR titles and squash-merge titles follow conventional commits: `type(scope): sum
 
 Release Please runs on every push to `main` and keeps a release PR up to date with the next semver version and `CHANGELOG.md`. Merging that PR publishes the tag and GitHub release; the first release is `0.1.0`.
 
-The **Deploy site** workflow runs when a release is published and on manual dispatch. It installs, tests, builds, uploads the Pages artifact, and deploys. The site displays the release version, and `/changelog` links to the release notes. Superseded deploys are cancelled. There are no pull-request preview deployments.
+GitHub suppresses workflow runs for events created with `GITHUB_TOKEN`, so the release Release Please publishes does not trigger **Deploy site** through its `release: published` trigger. The Release Please workflow therefore dispatches **Deploy site** with the new tag. The `release: published` trigger still covers releases published by a human or by a token other than `GITHUB_TOKEN`.
 
-To redeploy the current release without cutting a new one, run **Actions → Deploy site → Run workflow**. It builds the latest published release, or `dev` when no release exists.
+**Deploy site** installs, tests, builds, uploads the Pages artifact, and deploys. It resolves the version from the triggering release tag, then the optional `version` input on manual dispatch, then the latest published release, and finally `dev`. The site displays that version, and `/changelog` links to the release notes. Superseded deploys are cancelled. There are no pull-request preview deployments.
+
+To redeploy without cutting a new release, run **Actions → Deploy site → Run workflow**. Leave `version` empty to build the latest published release, or enter a tag such as `v0.1.0` to build that release; it falls back to `dev` when no release exists.
 
 ### Repository settings
 
