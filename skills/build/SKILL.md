@@ -101,7 +101,7 @@ These gates govern how you write the code in either mode; the mode procedures ar
 - **Keep a log.** Keep a log of every action you take and the reason you took it. Report that log on completion.
 - **Guard the context window.** Keep the main thread small. Send the bulk elsewhere, and keep the summary.
 - **Worktree cleanup.** Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk. Uncommitted work waits for a decision.
-- **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. Push to the main line at the end.
+- **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. Push the branch you worked on at the end.
 
 ## Solo build
 

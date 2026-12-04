@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Workflow
 
-An optional coordinator over the workflow. It adds no process of its own: it runs the existing skills in order and holds the phase boundaries so the human stays in control.
+An optional coordinator over the workflow. It adds no new phase: it does the intake check, runs the existing skills in order, and holds the phase boundaries so the human stays in control.
 
 Use it when you want the workflow driven from one place. Ignore it for a single skill: every phase stays directly invocable.
 

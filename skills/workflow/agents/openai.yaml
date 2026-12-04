@@ -1,5 +1,5 @@
 interface:
   display_name: "Workflow"
-  short_description: "Drive interview, spec, tickets, build, review, retro in order"
+  short_description: "Sequence the phases, stopping at each boundary"
 policy:
   allow_implicit_invocation: false
