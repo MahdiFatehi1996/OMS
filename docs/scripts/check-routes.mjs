@@ -9,6 +9,7 @@ export const SITE_ROUTES = [
   'skills/index.html',
   'install.html',
   'concepts.html',
+  'workflow.html',
 ]
 
 export function missingRoutes({ distDir, skills, siteRoutes = SITE_ROUTES }) {

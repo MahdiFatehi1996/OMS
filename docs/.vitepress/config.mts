@@ -42,6 +42,7 @@ export default defineConfig({
     siteTitle: 'OMS',
     nav: [
       { text: 'Install', link: '/install' },
+      { text: 'Workflow', link: '/workflow' },
       { text: 'Skills', link: '/skills/' },
       { text: 'Concepts', link: '/concepts' },
       { text: 'GitHub', link: repo },

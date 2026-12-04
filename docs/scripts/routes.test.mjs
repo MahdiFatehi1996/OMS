@@ -11,6 +11,7 @@ const REQUIRED_SITE_ROUTES = [
   'skills/index.html',
   'install.html',
   'concepts.html',
+  'workflow.html',
 ]
 
 function makeDist(files) {
