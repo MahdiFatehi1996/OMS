@@ -36,7 +36,7 @@ Run one phase at a time. At the end of each phase, print a checkpoint of at most
 - what the next phase will do,
 - what would change if the user chose differently.
 
-Then ask: continue, adjust, or stop. Wait for an answer. Never advance on your own.
+Then ask: continue, adjust, or stop. Wait for an answer. Never advance on your own. A phase reporting back is not permission for the next one: `/spec` done does not authorize `/tickets`, and `/tickets` done does not authorize `/build`.
 
 ## Calling phases
 
