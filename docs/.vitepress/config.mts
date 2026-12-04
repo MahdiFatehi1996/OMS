@@ -41,8 +41,9 @@ export default defineConfig({
     logo: '/monogram.svg',
     siteTitle: 'OMS',
     nav: [
+      { text: 'Install', link: '/install' },
       { text: 'Skills', link: '/skills/' },
-      { text: 'Install', link: '/#install' },
+      { text: 'Concepts', link: '/concepts' },
       { text: 'GitHub', link: repo },
     ],
     sidebar: {
