@@ -1,6 +1,6 @@
 ---
 name: oms-build
-description: "Build a ticket solo or a spec as a swarm, under the ub-mode quality gates. Asks which mode when both are viable."
+description: "Build a ticket solo or a spec as a swarm, under the ub-mode quality gates. Asks which mode when both are viable, and whether to build on the current branch or a new one."
 disable-model-invocation: true
 ---
 
@@ -23,11 +23,18 @@ Choose from what the user supplied; ask only when both are viable:
 
 Before offering swarm, check its prerequisites: the repo is configured (`/oms-setup`), the tickets and their blocking edges are readable, and the harness can run subagents in the background. If one is missing, name it and offer solo instead.
 
-When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
+When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, the branch, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 For solo, follow **Solo build** below. For swarm, read `SWARM.md` in this skill's folder and follow it.
+
+## Choose the branch
+
+Ask before the first edit, in both modes: build on the current branch, or on a new branch cut from HEAD? Show the current branch name (`git branch --show-current`) and the name you would give a new one. Wait for the answer. Put it through the interactive question capability when available; plain text otherwise.
+
+- **Solo** — commit to the chosen branch.
+- **Swarm** — the chosen branch is the integration branch: cut it from HEAD when new, use it as it stands when current. If the current branch is a shared or protected one, name that risk once, then follow the user's choice.
 
 ## Quality gates (ub-mode)
 
@@ -118,7 +125,7 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 
 1. Call the Skill tool with "oms-tdd" where possible, at pre-agreed seams.
 2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.
-3. Commit your work to the current branch.
+3. Commit your work to the branch chosen in **Choose the branch**.
 4. Call the Skill tool with "oms-review" to review the work. Commit any fixes on top, then mark the review item done.
 
 ## Stop after the build

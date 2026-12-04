@@ -48,7 +48,7 @@ Coordination the phase skills do not own:
 
 - If the user already has a spec, offer to skip to tickets; do not skip on your own.
 - One spec per effort; if the conversation produced several, split them.
-- Pass `/oms-build` the ticket or the spec and let it choose solo or swarm; do not answer its mode question.
+- Pass `/oms-build` the ticket or the spec and let it choose solo or swarm and ask about the branch; do not answer its mode or branch question.
 - Run `/oms-retro` in the session being reviewed, before any clear. It is the last phase: stop after it reports.
 
 ## The optional polish gate
