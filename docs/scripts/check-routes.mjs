@@ -8,7 +8,7 @@ const distDir = join(docsDir, '.vitepress', 'dist')
 
 const { skills } = readCatalogue(repoCataloguePaths(join(docsDir, '..')))
 
-const siteRoutes = ['index.html', '404.html', 'skills/index.html']
+const siteRoutes = ['index.html', '404.html', 'skills/index.html', 'workflow.html']
 const routes = [
   ...siteRoutes,
   ...skills.map((skill) => `${skillRoute(skill.name).slice(1)}.html`),
