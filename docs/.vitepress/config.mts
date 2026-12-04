@@ -6,10 +6,12 @@ import {
   REPO,
   skillRoute,
 } from '../scripts/skills.mjs'
+import { displayVersion } from '../scripts/version.mjs'
 
 const base = '/OMS/'
 const repo = `https://github.com/${REPO}`
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
+const version = displayVersion(process.env.OMS_VERSION)
 
 const { groups } = readCatalogue(repoCataloguePaths(repoRoot))
 
@@ -32,6 +34,11 @@ export default defineConfig({
   base,
   cleanUrls: true,
   srcExclude: ['agents/**', 'adr/**'],
+  vite: {
+    define: {
+      __OMS_VERSION__: JSON.stringify(version),
+    },
+  },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}monogram.svg` }],
     ['meta', { name: 'theme-color', content: '#4f46e5' }],
@@ -45,6 +52,7 @@ export default defineConfig({
       { text: 'Workflow', link: '/workflow' },
       { text: 'Skills', link: '/skills/' },
       { text: 'Concepts', link: '/concepts' },
+      { text: 'Changelog', link: '/changelog' },
       { text: 'GitHub', link: repo },
     ],
     sidebar: {
@@ -54,7 +62,7 @@ export default defineConfig({
     socialLinks: [{ icon: 'github', link: repo }],
     footer: {
       message: 'MIT licensed. Built from the skills in the repository.',
-      copyright: '© Mohammad Fatehi',
+      copyright: `© Mohammad Fatehi · ${version}`,
     },
     outline: { level: [2, 3] },
     docFooter: { prev: false, next: false },

@@ -12,6 +12,7 @@ const REQUIRED_SITE_ROUTES = [
   'install.html',
   'concepts.html',
   'workflow.html',
+  'changelog.html',
 ]
 
 function makeDist(files) {
