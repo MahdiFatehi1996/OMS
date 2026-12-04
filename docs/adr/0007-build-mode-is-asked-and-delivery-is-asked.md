@@ -6,4 +6,4 @@ Decision: always ask whether to build solo or swarm before the first edit, recom
 
 **Considered options**: infer the mode from the input (no question, but the user loses the path choice); ask only when the input is ambiguous (swarm then never runs on a spec unless the user volunteers it).
 
-**Consequences**: every build starts with an explicit mode choice; swarm is never offered for one ticket. The branch and PR answers drive the solo close and swarm steps 3 and 8. A PR needs a head branch other than the base, so current-branch plus PR forces a new branch. ADR-0004's one-skill decision stands.
+**Consequences**: every build starts with an explicit mode choice; swarm is never offered for one ticket. The branch and PR answers drive the solo close and swarm steps 3 and 8. A PR needs a head branch other than the base, so current-branch plus PR forces a new branch. `oms-build` needs none of the interview, spec, or tickets skills or their output; a direct request runs the same path. ADR-0004's one-skill decision stands.

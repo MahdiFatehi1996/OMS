@@ -27,7 +27,7 @@ features:
 
 <WorkflowDiagram />
 
-Every phase ends at its own boundary: the agent hands back and asks before starting the next one. `/oms` coordinates the whole path; each phase skill also runs on its own.
+Every phase ends at its own boundary: the agent hands back and asks before starting the next one. `/oms` coordinates the whole path; each phase skill also runs on its own. `/oms-build` in particular needs none of the earlier skills or their output: hand it a request, a pasted spec, or tickets and it asks mode, branch, and PR.
 
 ## Install {#install}
 
