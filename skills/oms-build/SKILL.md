@@ -25,9 +25,9 @@ Before offering swarm, check its prerequisites: the repo is configured (`/oms-se
 
 When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
 
-For solo, follow **Solo build** below. For swarm, read `SWARM.md` in this skill's folder and follow it.
-
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+
+For solo, follow **Solo build** below. For swarm, read `SWARM.md` in this skill's folder and follow it.
 
 ## Quality gates (ub-mode)
 
@@ -103,6 +103,15 @@ These gates govern how you write the code in either mode; the mode procedures ar
 - **Worktree cleanup.** Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk. Uncommitted work waits for a decision.
 - **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. Push the branch you worked on at the end.
 
+## Track the work
+
+When the harness has a todo list capability (a `todo` tool, `TodoWrite`, or a task panel), create the list before the first edit:
+
+- **Swarm** — one item per ticket, then one for the code review and its fixes.
+- **Solo** — one item per verifiable unit of the ticket, then one for the code review and its fixes.
+
+Mark an item done as soon as its check is green: the ticket when its work lands on the integration branch, the unit when its test passes, the review item only after every fix it raised. Update as each one lands, not in one sweep at the end. Where the harness has no such capability, keep the same list in the build log from **Practice** and update it there.
+
 ## Solo build
 
 Work one ticket at a time. If the input is a spec or a ticket set, state the ticket you are taking before starting, then tell the user to clear the context before the next one.
@@ -110,7 +119,7 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 1. Call the Skill tool with "oms-tdd" where possible, at pre-agreed seams.
 2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 3. Commit your work to the current branch.
-4. Call the Skill tool with "oms-review" to review the work. Commit any fixes on top.
+4. Call the Skill tool with "oms-review" to review the work. Commit any fixes on top, then mark the review item done.
 
 ## Stop after the build
 
