@@ -1,20 +1,20 @@
 ---
 name: workflow
-description: "Walk a change through the main flow: structured interview, spec, tickets, build, review, retro. Optional; invoke explicitly when you want the phases sequenced under one coordinator."
+description: "Walk a change through the workflow: structured interview, spec, tickets, build, review, retro. Optional; invoke explicitly when you want the phases sequenced under one coordinator."
 disable-model-invocation: true
 ---
 
 # Workflow
 
-An optional coordinator over the main flow. It adds no process of its own: it runs the existing skills in order, holds the phase boundaries, and stops before each transition so the human stays in control.
+An optional coordinator over the workflow. It adds no process of its own: it runs the existing skills in order, holds the phase boundaries, and stops before each transition so the human stays in control.
 
-Use it when you want the whole spine driven from one place. Ignore it when you want a single skill: every phase stays directly invocable.
+Use it when you want the whole workflow driven from one place. Ignore it when you want a single skill: every phase stays directly invocable.
 
 ## Before you start
 
 Read `AGENTS.md` and `docs/agents/*.md` if they exist. If the repo has not been configured, tell the user to run `/setup` and stop.
 
-State the goal in one sentence. If the effort plainly exceeds one session's context (a greenfield project, or a feature too large to hold), stop and hand off to `/wayfinder`: do not start the spine.
+State the goal in one sentence. If the effort plainly exceeds one session's context (a greenfield project, or a feature too large to hold), stop and hand off to `/wayfinder`: do not start the workflow.
 
 ## The phases
 

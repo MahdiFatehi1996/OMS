@@ -8,7 +8,7 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [uncl
 
 I built this for my own embedded work. The test is whether a colleague can install it and work the way I do.
 
-Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `build`, shared by its solo and swarm modes. I put both under one flow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
+Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `build`, shared by its solo and swarm modes. I put both under one workflow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
 
 It started as a personal toolkit. It works better for me than either source alone, so I'm sharing it.
 
@@ -61,11 +61,11 @@ The repository ships no plugin, package, or install script. `npx skills` reads t
 
 Run `/setup` once per repository. It writes `docs/agents/*.md` and the `## Agent skills` block in `AGENTS.md` or `CLAUDE.md`; the engineering skills read that configuration.
 
-## Flow
+## Workflow
 
 `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`
 
-`workflow` walks the sequence one phase at a time, stopping at each boundary. `ask-mahdi` routes from a situation to the right skill.
+The `workflow` skill walks it one phase at a time, stopping at each boundary. `ask-mahdi` routes from a situation to the right skill.
 
 ## Skills
 
@@ -76,8 +76,8 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 | Skill | Purpose |
 | --- | --- |
 | `setup`* | Configure a repository for the skills |
-| `ask-mahdi`* | Route to the right skill or flow |
-| `workflow`* | Coordinate the full flow |
+| `ask-mahdi`* | Route to the right skill or workflow |
+| `workflow`* | Coordinate the full workflow |
 
 ### Interviews
 

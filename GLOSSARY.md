@@ -1,6 +1,6 @@
 # Skills
 
-The vocabulary this repo uses for its skills, its flow, and the things it produces.
+The vocabulary this repo uses for its skills, its workflow, and the things it produces.
 
 ## Language
 
@@ -19,11 +19,11 @@ _Avoid_: Manual skill
 A skill the model may call on its own or on a human's request.
 _Avoid_: Auto skill
 
-**Main flow**:
-`documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`.
+**Workflow**:
+The main path through the skills: `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`. The user-invoked `workflow` skill walks it one **phase** at a time.
 
 **Phase**:
-One chunk of the **main flow** inside a session. The **phase boundary** is where the next move is chosen.
+One chunk of the **workflow** inside a session. The **phase boundary** is where the next move is chosen.
 
 **Frontier**:
 The work that is ready now: in an interview, the decisions whose prerequisites are settled; in a swarm build, the tickets with no open blocker.
@@ -52,9 +52,6 @@ The parallel mode of `build` over a **ticket** graph: one integration branch, an
 
 **Solo build**:
 The single-context mode of `build`: one **ticket** built test-first by the current agent.
-
-**Workflow**:
-The user-invoked skill that coordinates the **main flow**, walking it one **phase** at a time and stopping at every boundary.
 
 **Quality gates**:
 The three ub-mode phases inlined in `build`, shared by solo and swarm: first make it work, then make it right, then practice.
