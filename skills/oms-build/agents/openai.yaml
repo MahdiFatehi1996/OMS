@@ -1,0 +1,5 @@
+interface:
+  display_name: "OMS Build"
+  short_description: "Build solo or as a swarm from a spec or tickets"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "OMS"
+  short_description: "Sequence the phases, stopping at each boundary"
+policy:
+  allow_implicit_invocation: false

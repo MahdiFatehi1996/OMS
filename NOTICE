@@ -9,17 +9,17 @@ This repository contains modified copies of two MIT-licensed works.
 - Licence: MIT, Copyright (c) 2026 Matt Pocock
 - Used: the 27 engineering and productivity skills, plus `perfect-docs` from `skills/in-progress/`.
 
-Every vendored skill was renamed or lightly edited. `skills/build` also inlines the ub-mode principles below. See `UPSTREAM.md` for the full mapping.
+Every vendored skill was renamed or lightly edited. `skills/oms-build` also inlines the ub-mode principles below. See `UPSTREAM.md` for the full mapping.
 
 ## unclebob/ub-mode
 
 - Source: https://github.com/unclebob/ub-mode
 - Pinned commit: `3da62bf3fcfd2034de41f30d920d2739e566171f`
 - Licence: MIT, Copyright (c) 2026 Robert C. Martin
-- Used: the quality-gate principles, inlined into `skills/build/SKILL.md` and shared by its solo and swarm modes.
+- Used: the quality-gate principles, inlined into `skills/oms-build/SKILL.md` and shared by its solo and swarm modes.
 
 The UML viewer and the companion `crapper`, `dryer`, and `mutator` tools are not included. They remain separate projects by the same author; the skills mention the tools only as optional accelerators.
 
 ## pr
 
-`skills/pr/CREDITS.md` credits Dex Horthy's `show-me` skill for the visual catalogue reproduced in the PR body guidance. That credit is retained verbatim.
+`skills/oms-pr/CREDITS.md` credits Dex Horthy's `show-me` skill for the visual catalogue reproduced in the PR body guidance. That credit is retained verbatim.

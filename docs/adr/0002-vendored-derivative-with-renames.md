@@ -4,4 +4,4 @@ Context: the skills come from `mattpocock/skills` (MIT) and `unclebob/ub-mode` (
 
 **Considered options**: a fork (keeps the network link and merge base, but every file differs after the rename, so merges are noise); a private copy (not shareable, and the user asked for public).
 
-**Consequences**: upstream improvements arrive by hand, not by merge. Any future change to the ub-mode gates is a one-place edit in `skills/build/SKILL.md`, shared by the solo and swarm modes.
+**Consequences**: upstream improvements arrive by hand, not by merge. Any future change to the ub-mode gates is a one-place edit in `skills/oms-build/SKILL.md`, shared by the solo and swarm modes.

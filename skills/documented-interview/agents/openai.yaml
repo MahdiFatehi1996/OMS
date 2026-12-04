@@ -1,5 +1,0 @@
-interface:
-  display_name: "Documented Interview"
-  short_description: "Interview a design and write its docs"
-policy:
-  allow_implicit_invocation: false

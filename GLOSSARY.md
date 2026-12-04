@@ -20,13 +20,19 @@ A skill the model may call on its own or on a human's request.
 _Avoid_: Auto skill
 
 **Workflow**:
-The main path through the skills: `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`. The user-invoked `workflow` skill walks it one **phase** at a time, and every **phase** ends at its own boundary.
+The main path through the skills: `oms-documented-interview` → `oms-spec` → `oms-tickets` → `oms-build` (solo or swarm) → `oms-review` → optional **polish** → `oms-retro`. The user-invoked `oms` skill walks it one **phase** at a time, and every **phase** ends at its own boundary.
+
+**OMS**:
+The user-invoked `/oms` skill that walks the **workflow** one **phase** at a time, stopping at every **phase boundary**.
 
 **Phase**:
 One chunk of the **workflow** inside a session. The **phase boundary** is where the next move is chosen — by the human: a phase skill stops there and hands back, rather than starting the next phase itself.
 
 **Gate**:
 The question a skill asks at its **phase boundary**, naming the best next step and waiting for the answer. It uses the harness's interactive question form when there is one, and plain text otherwise.
+
+**Polish**:
+The optional **phase** between `oms-review` and `oms-retro` where `oms-perfect-docs` and `oms-perfect-comments` run. **OMS** offers it at its **gate** only when it applies to the effort.
 
 **Frontier**:
 The work that is ready now: in an interview, the decisions whose prerequisites are settled; in a swarm build, the tickets with no open blocker.
@@ -51,16 +57,16 @@ A tracer-bullet vertical slice that can land green, with its blocking edges decl
 _Avoid_: Task, subtask, issue
 
 **Swarm**:
-The parallel mode of `build` over a **ticket** graph: one integration branch, an implementer subagent per ready **ticket**.
+The parallel mode of `oms-build` over a **ticket** graph: one integration branch, an implementer subagent per ready **ticket**.
 
 **Solo build**:
-The single-context mode of `build`: one **ticket** built test-first by the current agent.
+The single-context mode of `oms-build`: one **ticket** built test-first by the current agent.
 
 **Quality gates**:
-The three ub-mode phases inlined in `build`, shared by solo and swarm: first make it work, then make it right, then practice.
+The three ub-mode phases inlined in `oms-build`, shared by solo and swarm: first make it work, then make it right, then practice.
 
 **Tracker**:
-The issue tracker configured by `setup`: GitHub Issues, GitLab Issues, local markdown, or a described alternative.
+The issue tracker configured by `oms-setup`: GitHub Issues, GitLab Issues, local markdown, or a described alternative.
 _Avoid_: Backlog
 
 **Install**:

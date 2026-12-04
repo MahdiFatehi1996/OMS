@@ -1,6 +1,6 @@
 # OMS
 
-Oh My Skills. Engineering skills for coding agents: sharpen the problem in an interview, write the spec, slice it into tickets, build test-first under quality gates, review, then retro the environment.
+Oh My Skills. Engineering skills for coding agents: sharpen the problem in an interview, write the spec, slice it into tickets, build test-first under quality gates, review, optionally polish docs and comments, then retro the environment. Intended entry point: `/oms`.
 
 Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [unclebob/ub-mode](https://github.com/unclebob/ub-mode), both MIT. Renames and changes are recorded in [UPSTREAM.md](UPSTREAM.md).
 
@@ -8,9 +8,15 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [uncl
 
 I built this for my own embedded work. The test is whether a colleague can install it and work the way I do.
 
-Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `build`, shared by its solo and swarm modes. I put both under one workflow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
+Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `oms-build`, shared by its solo and swarm modes. I put both under one workflow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
 
 It started as a personal toolkit. It works better for me than either source alone, so I'm sharing it.
+
+## Use
+
+The intended way in is **`/oms`**. It walks the workflow one phase at a time: interview, spec, tickets, build, review, the optional docs and comments polish, and retro. At every phase boundary it stops and asks, so you stay in control of what runs next. That is the repo's main purpose: one command that sequences the whole path without letting the agent advance on its own.
+
+The coordinator is convenience, not a dependency. Every phase is also a standalone skill, so call `/oms-build`, `/oms-review`, `/oms-perfect-comments`, or any other directly when that is the one you need. Installing `oms` alone gives you the coordinator; install the skills it names to give it phases to coordinate.
 
 ## Install
 
@@ -38,7 +44,7 @@ A skill is a folder containing a `SKILL.md`. Copy the folder into the skills dir
 
 ```bash
 git clone https://github.com/MahdiFatehi1996/OMS.git
-cp -r skills/build ~/.claude/skills/build
+cp -r skills/oms-build ~/.claude/skills/oms-build
 ```
 
 | Harness | User | Project |
@@ -52,79 +58,79 @@ cp -r skills/build ~/.claude/skills/build
 Use whichever directory your harness scans; the folder shape is the contract. You can also point an agent at the raw file:
 
 ```text
-https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/build/SKILL.md
+https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/oms-build/SKILL.md
 ```
 
 The repository ships no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works.
 
 ## Setup
 
-Run `/setup` once per repository. It writes `docs/agents/*.md` and the `## Agent skills` block in `AGENTS.md` or `CLAUDE.md`; the engineering skills read that configuration.
+Run `/oms-setup` once per repository. It writes `docs/agents/*.md` and the `## Agent skills` block in `AGENTS.md` or `CLAUDE.md`; the engineering skills read that configuration.
 
 ## Workflow
 
-`documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`
+`oms-documented-interview` → `oms-spec` → `oms-tickets` → `oms-build` (solo or swarm) → `oms-review` → optional `oms-perfect-docs` + `oms-perfect-comments` → `oms-retro`
 
-Each skill on that path stops at its own boundary: the interview ends at the shared understanding, `spec` at the published spec, `tickets` at the published tickets, `build` at its report, `review` at its findings, `retro` at its candidates. The next stage starts only when you ask for it, never on the agent's own. Every question, boundaries included, goes through the harness's interactive question form when it has one and falls back to plain text otherwise. The `workflow` skill walks the same hand-offs with a checkpoint at each; `oms-help` routes from a situation to the right skill.
+Each skill on that path stops at its own boundary: the interview ends at the shared understanding, `oms-spec` at the published spec, `oms-tickets` at the published tickets, `oms-build` at its report, `oms-review` at its findings, the optional polish at its report, `oms-retro` at its candidates. The next stage starts only when you ask for it, never on the agent's own. Every question, boundaries included, goes through the harness's interactive question form when it has one and falls back to plain text otherwise. The `oms` skill walks the same hand-offs with a checkpoint at each, including the optional polish gate; `oms-help` routes from a situation to the right skill.
 
 ## Skills
 
-Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest are model-invoked. Codex metadata lives in each skill's `agents/openai.yaml`.
+Every skill name begins with `oms`, and each folder name equals its skill name. Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest are model-invoked. Codex metadata lives in each skill's `agents/openai.yaml`.
 
 ### Start here
 
 | Skill | Purpose |
 | --- | --- |
-| `setup`* | Configure a repository for the skills |
+| `oms-setup`* | Configure a repository for the skills |
 | `oms-help`* | Route to the right OMS skill or workflow |
-| `workflow`* | Coordinate the full workflow |
+| `oms`* | Coordinate the full workflow |
 
 ### Interviews
 
 | Skill | Purpose |
 | --- | --- |
-| `documented-interview`* | Interview and write GLOSSARY/ADRs as decisions land |
-| `structured-interview` | The interview primitive: rounds, frontier, recommendations |
-| `ad-hoc-interview`* | Stateless interview for plans outside a repo |
+| `oms-documented-interview`* | Interview and write GLOSSARY/ADRs as decisions land |
+| `oms-structured-interview` | The interview primitive: rounds, frontier, recommendations |
+| `oms-ad-hoc-interview`* | Stateless interview for plans outside a repo |
 
 ### Plan and build
 
 | Skill | Purpose |
 | --- | --- |
-| `spec`* | Turn the conversation into a spec on the tracker |
-| `tickets`* | Split a plan into tracer-bullet tickets with blocking edges |
-| `build`* | Build one ticket solo or a whole spec as a swarm, under the ub-mode gates |
-| `review` | Standards and Spec review over a fixed point |
-| `perfect-comments`* | Audit comments, ratchet the rest, and leave a repo-local delete skill |
-| `retro`* | Retro the agent environment, not the code |
-| `tdd` | Red-green-refactor reference |
-| `pr` | PR body with the smallest useful evidence |
+| `oms-spec`* | Turn the conversation into a spec on the tracker |
+| `oms-tickets`* | Split a plan into tracer-bullet tickets with blocking edges |
+| `oms-build`* | Build one ticket solo or a whole spec as a swarm, under the ub-mode gates |
+| `oms-review` | Standards and Spec review over a fixed point |
+| `oms-perfect-comments`* | Audit comments, ratchet the rest, and leave a repo-local delete skill |
+| `oms-retro`* | Retro the agent environment, not the code |
+| `oms-tdd` | Red-green-refactor reference |
+| `oms-pr` | PR body with the smallest useful evidence |
 
 ### On-ramps
 
 | Skill | Purpose |
 | --- | --- |
-| `triage`* | Move incoming issues to agent-ready briefs |
-| `diagnose` | Tight feedback loop first, then a regression test |
-| `wayfinder`* | Map an effort too large for one session |
+| `oms-triage`* | Move incoming issues to agent-ready briefs |
+| `oms-diagnose` | Tight feedback loop first, then a regression test |
+| `oms-wayfinder`* | Map an effort too large for one session |
 
 ### Design and support
 
 | Skill | Purpose |
 | --- | --- |
-| `domain` | Sharpen domain terms; write GLOSSARY and ADRs |
-| `codebase-design` | Deep-module vocabulary |
-| `improve-codebase-architecture`* | Survey deepening opportunities |
-| `perfect-docs` | Target state for a docs site, with checks |
-| `research` | Background research from primary sources |
-| `prototype` | Throwaway code for one design question |
-| `questionnaire`* | Questionnaire for knowledge held elsewhere |
-| `handoff`* | Portable summary for a fresh session |
-| `wizard` | Interactive script for human-only steps |
-| `rephrase`* | Re-pitch a message that did not land |
-| `teach`* | Learn a topic across sessions |
-| `writing` | Reference for documents agents consume |
+| `oms-domain` | Sharpen domain terms; write GLOSSARY and ADRs |
+| `oms-codebase-design` | Deep-module vocabulary |
+| `oms-improve-codebase-architecture`* | Survey deepening opportunities |
+| `oms-perfect-docs` | Target state for a docs site, with checks |
+| `oms-research` | Background research from primary sources |
+| `oms-prototype` | Throwaway code for one design question |
+| `oms-questionnaire`* | Questionnaire for knowledge held elsewhere |
+| `oms-handoff`* | Portable summary for a fresh session |
+| `oms-wizard` | Interactive script for human-only steps |
+| `oms-rephrase`* | Re-pitch a message that did not land |
+| `oms-teach`* | Learn a topic across sessions |
+| `oms-writing` | Reference for documents agents consume |
 
 ## License
 
-MIT. Vendored skills © Matt Pocock; quality gates © Robert C. Martin; renames, flat layout, `workflow`, and inlining © Mohammad Fatehi. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [UPSTREAM.md](UPSTREAM.md).
+MIT. Vendored skills © Matt Pocock; quality gates © Robert C. Martin; renames, flat layout, `oms`, and inlining © Mohammad Fatehi. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [UPSTREAM.md](UPSTREAM.md).

@@ -1,0 +1,5 @@
+interface:
+  display_name: "OMS Perfect Comments"
+  short_description: "Audit comments: delete noise, record decisions, ratchet the rest."
+policy:
+  allow_implicit_invocation: false

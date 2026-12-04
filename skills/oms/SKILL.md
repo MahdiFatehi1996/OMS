@@ -1,0 +1,72 @@
+---
+name: oms
+description: "Walk a change through the workflow: structured interview, spec, tickets, build, review, optional docs and comments polish, retro. Optional; invoke explicitly when you want the phases sequenced under one coordinator."
+disable-model-invocation: true
+---
+
+# OMS
+
+An optional coordinator over the workflow. It owns no procedure of its own: it does the intake check, runs the existing skills in order, and holds the phase boundaries so the human stays in control.
+
+Use it when you want the workflow driven from one place. Ignore it for a single skill: every phase stays directly invocable.
+
+## Before you start
+
+Read `AGENTS.md` and `docs/agents/*.md` if they exist. If the repo has not been configured, tell the user to run `/oms-setup` and stop.
+
+State the goal in one sentence. If the effort plainly exceeds one session's context (a greenfield project, or a feature too large to hold), stop and hand off to `/oms-wayfinder`: do not start the workflow.
+
+## The phases
+
+| Phase | Skill | What it produces |
+| --- | --- | --- |
+| 0. Intake | this skill | one-sentence goal, tracker and doc layout read |
+| 1. Interview | `oms-structured-interview` + `oms-domain` | shared understanding, GLOSSARY/ADR updates |
+| 2. Spec | `/oms-spec` | spec on the tracker |
+| 3. Tickets | `/oms-tickets` | tracer-bullet tickets with blocking edges |
+| 4. Build | `/oms-build` | code on a branch, solo or as a swarm |
+| 5. Review | `oms-review` | Standards + Spec findings, fixed |
+| 6. Polish (optional) | `oms-perfect-docs` + `/oms-perfect-comments` | docs site at target, comments audited |
+| 7. Retro | `/oms-retro` | environment improvements |
+
+## The rule
+
+Run one phase at a time. At the end of each phase, print a checkpoint of at most three lines:
+
+- what is settled,
+- what the next phase will do,
+- what would change if the user chose differently.
+
+Then ask: continue, adjust, or stop. Put that question through the harness's interactive question capability when available (an `ask` tool, a form, a multiple-choice prompt): one form, the three choices, free text for an adjustment. Fall back to plain text only when the harness offers none. Wait for an answer. Never advance on your own. At the review boundary, the optional polish gate below replaces this question. A phase reporting back is not permission for the next one: `/oms-spec` done does not authorize `/oms-tickets`, `/oms-tickets` done does not authorize `/oms-build`, `oms-review` done does not authorize polish or `/oms-retro`, and polish done does not authorize `/oms-retro`.
+
+## Calling phases
+
+- **Call directly** (model-invoked): `oms-structured-interview`, `oms-domain`, `oms-review`, `oms-perfect-docs`. For `oms-review`, pass the fixed point the user names, fix what it finds, and re-run it if the fixes were substantial.
+- **Hand the command to the human and wait** (user-invoked): `/oms-spec`, `/oms-tickets`, `/oms-build`, `/oms-perfect-comments`, `/oms-retro`. Print the exact command and what to pass it, then wait for the user to run it and report back. Do not simulate the phase or write its artifact yourself.
+
+Coordination the phase skills do not own:
+
+- If the user already has a spec, offer to skip to tickets; do not skip on your own.
+- One spec per effort; if the conversation produced several, split them.
+- Pass `/oms-build` the ticket or the spec and let it choose solo or swarm; do not answer its mode question.
+- Run `/oms-retro` in the session being reviewed, before any clear. It is the last phase: stop after it reports.
+
+## The optional polish gate
+
+After `oms-review` and its fixes, before `/oms-retro`, offer polish once. It is optional and never assumed: do not run either polish skill on your own.
+
+Check what applies to this effort:
+
+- `oms-perfect-docs` when the change touches a docs site, a public export, or a quick start. Skip it, with one line saying why, when the repo ships no docs site and no public API docs.
+- `/oms-perfect-comments` when the change added or changed comments, or the repo has no comment policy. Skip it, with one line saying why, when the diff has no comments and the repo already runs a comment ratchet.
+
+Put the offer through the interactive question capability as one form: the applicable skills as choices (both, or the one that applies), skip to `/oms-retro`, and free text. Recommend the applicable set, then wait.
+
+- `oms-perfect-docs` is model-invoked: call it directly, scoped to the docs this effort touched.
+- `/oms-perfect-comments` is user-invoked: print the exact command and wait for the user to run it and report back.
+
+After a polish skill reports, return to this gate: run the other skill if it was offered but not run, or go to `/oms-retro`. Print the checkpoint again and wait.
+
+## Stopping
+
+Stop when the user says stop, when a phase fails twice, or when the context is no longer sharp. On stop, report the phase reached, what exists, and the exact command that resumes.
