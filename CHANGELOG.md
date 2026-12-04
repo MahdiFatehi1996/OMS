@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/MahdiFatehi1996/OMS/compare/oms-v0.1.0...oms-v0.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** dispatch deploy for the repository and normalize tags ([53f9845](https://github.com/MahdiFatehi1996/OMS/commit/53f984552a80a2e913a5fb5a1cbfefcbe93d822e))
+* **release:** keep component-prefixed tags so past releases are found ([97f08ae](https://github.com/MahdiFatehi1996/OMS/commit/97f08aee3bca7acfe292cb7e937cf892fd1905e1))
+
 ## 0.1.0 (2026-12-04)
 
 
