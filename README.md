@@ -8,7 +8,7 @@ Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [uncl
 
 I built this for my own embedded work. The test is whether a colleague can install it and work the way I do.
 
-Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `build` and `swarm`. I put both under one flow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
+Matt's skills give the agent a good conversation: interview, spec, tickets. ub-mode gives it good code: the quality gates now inside `build`, shared by its solo and swarm modes. I put both under one flow, added review and retro, and I'm adding the embedded parts I actually need: target builds, on-target checks, memory budgets, interrupt safety, and generated-code boundaries.
 
 It started as a personal toolkit. It works better for me than either source alone, so I'm sharing it.
 
@@ -63,9 +63,9 @@ Run `/setup` once per repository. It writes `docs/agents/*.md` and the `## Agent
 
 ## Flow
 
-`documented-interview` → `spec` → `tickets` → `build` or `swarm` → `review` → `retro`
+`documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`
 
-`mf-mode` walks the sequence one phase at a time, stopping at each boundary. `ask-mahdi` routes from a situation to the right skill.
+`workflow` walks the sequence one phase at a time, stopping at each boundary. `ask-mahdi` routes from a situation to the right skill.
 
 ## Skills
 
@@ -77,7 +77,7 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 | --- | --- |
 | `setup`* | Configure a repository for the skills |
 | `ask-mahdi`* | Route to the right skill or flow |
-| `mf-mode`* | Coordinate the full flow |
+| `workflow`* | Coordinate the full flow |
 
 ### Interviews
 
@@ -93,8 +93,7 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 | --- | --- |
 | `spec`* | Turn the conversation into a spec on the tracker |
 | `tickets`* | Split a plan into tracer-bullet tickets with blocking edges |
-| `build`* | Build one ticket, test-first, under the ub-mode gates |
-| `swarm`* | Build a spec with parallel implementers on one branch |
+| `build`* | Build one ticket solo or a whole spec as a swarm, under the ub-mode gates |
 | `review` | Standards and Spec review over a fixed point |
 | `perfect-comments`* | Audit comments, ratchet the rest, and leave a repo-local delete skill |
 | `retro`* | Retro the agent environment, not the code |
@@ -128,4 +127,4 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 
 ## License
 
-MIT. Vendored skills © Matt Pocock; quality gates © Robert C. Martin; renames, flat layout, `mf-mode`, and inlining © Mohammad Fatehi. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [UPSTREAM.md](UPSTREAM.md).
+MIT. Vendored skills © Matt Pocock; quality gates © Robert C. Martin; renames, flat layout, `workflow`, and inlining © Mohammad Fatehi. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [UPSTREAM.md](UPSTREAM.md).

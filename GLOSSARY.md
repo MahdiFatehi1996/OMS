@@ -20,13 +20,13 @@ A skill the model may call on its own or on a human's request.
 _Avoid_: Auto skill
 
 **Main flow**:
-`documented-interview` → `spec` → `tickets` → `build` or `swarm` → `review` → `retro`.
+`documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`.
 
 **Phase**:
 One chunk of the **main flow** inside a session. The **phase boundary** is where the next move is chosen.
 
 **Frontier**:
-The work that is ready now: in an interview, the decisions whose prerequisites are settled; in `swarm`, the tickets with no open blocker.
+The work that is ready now: in an interview, the decisions whose prerequisites are settled; in a swarm build, the tickets with no open blocker.
 
 **Structured interview**:
 The interview primitive: numbered rounds, the **frontier**, recommendations from the agent, decisions from the human.
@@ -48,13 +48,16 @@ A tracer-bullet vertical slice that can land green, with its blocking edges decl
 _Avoid_: Task, subtask, issue
 
 **Swarm**:
-The parallel build over a **ticket** graph: one integration branch, an implementer subagent per ready **ticket**.
+The parallel mode of `build` over a **ticket** graph: one integration branch, an implementer subagent per ready **ticket**.
 
-**MF mode**:
-The optional coordinator that walks the **main flow** one **phase** at a time and stops at every boundary.
+**Solo build**:
+The single-context mode of `build`: one **ticket** built test-first by the current agent.
+
+**Workflow**:
+The user-invoked skill that coordinates the **main flow**, walking it one **phase** at a time and stopping at every boundary.
 
 **Quality gates**:
-The three ub-mode phases inlined in `build` and `swarm`: first make it work, then make it right, then practice.
+The three ub-mode phases inlined in `build`, shared by solo and swarm: first make it work, then make it right, then practice.
 
 **Tracker**:
 The issue tracker configured by `setup`: GitHub Issues, GitLab Issues, local markdown, or a described alternative.

@@ -9,7 +9,7 @@ A public collection of agent skills. `README.md` is the catalogue and the instal
 - **Invocation is deliberate.** `disable-model-invocation: true` means user-invoked: only a human can start it. Omit it for model-invoked skills. `agents/openai.yaml` mirrors the choice for Codex with `policy.allow_implicit_invocation`.
 - **Dependencies are tool calls, not paths.** Another skill is reached with `Call the Skill tool with "name"` (twice, for two names). Never link into another skill's folder.
 - **Self-contained.** Assets, templates, and formats live inside the skill's own folder.
-- **ub-mode is inlined twice.** `skills/build` and `skills/swarm` both carry the quality gates; edit both or neither.
+- **ub-mode lives once.** The quality gates live in `skills/build/SKILL.md`; `skills/build/SWARM.md` points at them, so edit the gates in one place.
 - **No packaging layer.** No plugin manifests, no `package.json`, no install script. Installation is a folder copy or `npx skills`.
 - **Attribution is a file.** `LICENSE`, `NOTICE`, and `UPSTREAM.md` record provenance; update them when vendoring or replacing an upstream skill.
 

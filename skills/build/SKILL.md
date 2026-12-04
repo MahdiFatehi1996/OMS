@@ -1,16 +1,37 @@
 ---
 name: build
-description: "Build a piece of work from a spec or set of tickets, under the ub-mode quality gates."
+description: "Build a ticket solo or a spec as a swarm, under the ub-mode quality gates. Asks which mode when both are viable."
 disable-model-invocation: true
 ---
 
-Build the work described by the user in the spec or tickets.
+Build the work described by the user in the spec, tickets, or ticket reference.
+
+## Choose the mode
+
+Two modes share one set of quality gates:
+
+- **Solo** — one ticket or one small change, built here in the current context.
+- **Swarm** — a whole spec, built from its ticket graph on one integration branch, with an implementer subagent per ready ticket.
+
+Choose from what the user supplied; ask only when both are viable:
+
+| Input | Mode |
+| --- | --- |
+| A ticket reference, or one ticket's worth of work | Solo |
+| A spec, or a set of tickets with blocking edges | Ask |
+| `solo` or `swarm` named in the invocation | That mode |
+
+Before offering swarm, check its prerequisites: the repo is configured (`/setup`), the tickets and their blocking edges are readable, and the harness can run subagents in the background. If one is missing, name it and offer solo instead.
+
+When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer.
+
+For solo, follow **Solo build** below. For swarm, read `SWARM.md` in this skill's folder and follow it.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 ## Quality gates (ub-mode)
 
-These gates govern how you write the code; the steps below are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them. The `crapper`, `dryer`, and `mutator` tools are optional and recommended; use them when the project has them installed.
+These gates govern how you write the code in either mode; the mode procedures are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them. The `crapper`, `dryer`, and `mutator` tools are optional and recommended; use them when the project has them installed.
 
 ### First make it work
 
@@ -82,7 +103,9 @@ These gates govern how you write the code; the steps below are the mechanics. Th
 - **Worktree cleanup.** Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk. Uncommitted work waits for a decision.
 - **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. Push to the main line at the end.
 
-## Steps
+## Solo build
+
+Work one ticket at a time. If the input is a spec or a ticket set, state the ticket you are taking before starting, then tell the user to clear the context before the next one.
 
 1. Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.

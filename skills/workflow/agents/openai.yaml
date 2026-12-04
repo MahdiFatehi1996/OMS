@@ -1,5 +1,5 @@
 interface:
-  display_name: "MF Mode"
+  display_name: "Workflow"
   short_description: "Drive interview, spec, tickets, build, review, retro in order"
 policy:
   allow_implicit_invocation: false
