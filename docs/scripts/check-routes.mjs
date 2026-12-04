@@ -36,19 +36,22 @@ function canonicalHref(html) {
   return ''
 }
 
+export function skillPages(skills) {
+  return skills.map((skill) => `${skillRoute(skill.name).slice(1)}.html`)
+}
+
+export function pageFiles({ skills, siteRoutes = SITE_ROUTES }) {
+  return [...siteRoutes, ...skillPages(skills)]
+}
+
 export function requiredSitemapUrls({ skills, siteRoutes = SITE_ROUTES }) {
-  return [
-    ...siteRoutes.filter((route) => route !== '404.html').map(urlFromHtml),
-    ...skills.map((skill) => urlFromHtml(`${skillRoute(skill.name).slice(1)}.html`)),
-  ]
+  return pageFiles({ skills, siteRoutes })
+    .filter((route) => route !== '404.html')
+    .map(urlFromHtml)
 }
 
 export function missingRoutes({ distDir, skills, siteRoutes = SITE_ROUTES }) {
-  const routes = [
-    ...siteRoutes,
-    ...skills.map((skill) => `${skillRoute(skill.name).slice(1)}.html`),
-  ]
-  return routes.filter((route) => !existsSync(join(distDir, route)))
+  return pageFiles({ skills, siteRoutes }).filter((route) => !existsSync(join(distDir, route)))
 }
 
 export function missingPageMetadata({ distDir, pages }) {
@@ -93,10 +96,7 @@ function main() {
   const docsDir = fileURLToPath(new URL('..', import.meta.url))
   const distDir = join(docsDir, '.vitepress', 'dist')
   const { skills } = readCatalogue(repoCataloguePaths(join(docsDir, '..')))
-  const pages = [
-    ...SITE_ROUTES,
-    ...skills.map((skill) => `${skillRoute(skill.name).slice(1)}.html`),
-  ]
+  const pages = pageFiles({ skills })
 
   const missing = missingRoutes({ distDir, skills, siteRoutes: SITE_ROUTES })
   const present = pages.filter((page) => !missing.includes(page))
