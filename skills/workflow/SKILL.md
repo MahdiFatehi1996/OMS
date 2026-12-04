@@ -49,7 +49,9 @@ For a handed-off phase, print the exact command and what to pass it, then wait f
 
 ## Phase notes
 
-**1. Interview.** Call the Skill tool twice, for `structured-interview` and `domain`. Let the interview run to a shared understanding; do not summarize it early. If the user already has a spec, skip to phase 3 and say so.
+**1. Interview.** Call the Skill tool twice, for `structured-interview` and `domain`. Let the interview run to a shared understanding; do not summarize it early.
+
+A shared understanding is the boundary: print the checkpoint and wait. Do not hand over `/spec`, `/tickets`, or `/build` before the user says to move on; reaching the end of the interview is not permission to continue. If the user already has a spec, offer to skip to tickets and say so; do not skip on your own.
 
 **2. Spec.** Hand over `/spec`. One spec per effort; if the conversation produced several, split them.
 
