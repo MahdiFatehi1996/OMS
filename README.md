@@ -61,7 +61,7 @@ Use whichever directory your harness scans; the folder shape is the contract. Yo
 https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/oms-build/SKILL.md
 ```
 
-The skills ship no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works. The docs site under `docs/` has its own build toolchain; it is not part of installing a skill.
+The skills ship no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works. The docs site under `docs/` has its own build toolchain; it is not part of installing a skill. See [ADR-0006](docs/adr/0006-public-docs-site-with-release-driven-deploys.md).
 
 ## Setup
 

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 
+const base = '/OMS/'
 const repo = 'https://github.com/MahdiFatehi1996/OMS'
 
 export default defineConfig({
@@ -7,11 +8,11 @@ export default defineConfig({
   title: 'OMS — Oh My Skills',
   description:
     'Engineering skills for coding agents: interview, spec, tickets, build, review, retro.',
-  base: '/OMS/',
+  base,
   cleanUrls: true,
   srcExclude: ['agents/**', 'adr/**'],
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/OMS/monogram.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}monogram.svg` }],
     ['meta', { name: 'theme-color', content: '#4f46e5' }],
     ['meta', { name: 'color-scheme', content: 'light dark' }],
   ],
@@ -31,5 +32,4 @@ export default defineConfig({
     outline: { level: [2, 3] },
     docFooter: { prev: false, next: false },
   },
-  appearance: true,
 })

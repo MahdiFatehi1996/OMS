@@ -50,7 +50,7 @@ This is a standalone derivative, not a GitHub fork. The renames make automated u
 
 - **Flat tree.** Everything lives at `skills/<name>/SKILL.md`, not under `engineering/` or `productivity/`. Harnesses that scan one level under a skills root, and users who copy a single folder, both need the flat shape.
 - **`oms` namespace.** Every skill folder and frontmatter name begins with `oms`, so a generic name like `build` cannot collide with another collection. The rename map above gives every vendored skill its prefixed name.
-- **No packaging layer.** No `.claude-plugin/`, no `.omp-plugin/`, no `package.json`, no install script. Install is a folder copy or `npx skills`; see the README.
+- **No packaging layer for skills.** No `.claude-plugin/`, no `.omp-plugin/`, no root `package.json`, no install script. Install is a folder copy or `npx skills`; see the README. The docs site under `docs/` is the sole exception: it carries its own toolchain and manifest (ADR-0006).
 - **ub-mode inlined.** `skills/oms-build/SKILL.md` carries the ub-mode gates in its body, per the choice to keep installs dependency-free; the swarm procedure in `skills/oms-build/SWARM.md` points at that single copy. The UML viewer is excluded.
 - **`oms-build` merges `implement` and `implement-spec`.** Solo and swarm are modes of one user-invoked skill, chosen when it runs.
 - **Coordinator renamed `workflow` → `oms`.** New, not upstream: the optional user-invoked coordinator was added as `workflow`, then renamed to `oms` and invoked as `/oms`; the path keeps the word workflow.

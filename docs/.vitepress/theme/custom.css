@@ -34,10 +34,6 @@
   color: var(--oms-accent);
 }
 
-.oms-install code {
-  font-size: 0.95em;
-}
-
 @media (max-width: 640px) {
   .VPHero .image-src {
     max-width: 128px;
