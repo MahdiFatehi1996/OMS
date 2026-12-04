@@ -3,9 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-skills.mjs",
     "dev": "vitepress dev",
+    "prebuild": "node scripts/build-skills.mjs",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "postbuild": "node scripts/check-routes.mjs",
+    "preview": "vitepress preview",
+    "test": "node --test scripts/skills.test.mjs",
+    "check:routes": "node scripts/check-routes.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4"

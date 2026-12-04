@@ -1,7 +1,28 @@
 import { defineConfig } from 'vitepress'
+import { fileURLToPath } from 'node:url'
+import {
+  readCatalogue,
+  repoCataloguePaths,
+  REPO,
+  skillRoute,
+} from '../scripts/skills.mjs'
 
 const base = '/OMS/'
-const repo = 'https://github.com/MahdiFatehi1996/OMS'
+const repo = `https://github.com/${REPO}`
+const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
+
+const { groups } = readCatalogue(repoCataloguePaths(repoRoot))
+
+const skillsSidebar = [
+  { text: 'Catalogue', link: '/skills/' },
+  ...groups.map((group) => ({
+    text: group.title,
+    items: group.skills.map((skill) => ({
+      text: skill.name,
+      link: skillRoute(skill.name),
+    })),
+  })),
+]
 
 export default defineConfig({
   lang: 'en-US',
@@ -20,9 +41,13 @@ export default defineConfig({
     logo: '/monogram.svg',
     siteTitle: 'OMS',
     nav: [
+      { text: 'Skills', link: '/skills/' },
       { text: 'Install', link: '/#install' },
       { text: 'GitHub', link: repo },
     ],
+    sidebar: {
+      '/skills/': skillsSidebar,
+    },
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: repo }],
     footer: {
