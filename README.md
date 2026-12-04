@@ -65,7 +65,7 @@ Run `/setup` once per repository. It writes `docs/agents/*.md` and the `## Agent
 
 `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`
 
-The `workflow` skill walks it one phase at a time, stopping at each boundary. `oms-help` routes from a situation to the right skill.
+Each skill on that path stops at its own boundary: the interview ends at the shared understanding, `spec` at the published spec, `tickets` at the published tickets. The next stage starts only when you ask for it, never on the agent's own. The `workflow` skill walks the same hand-offs with a checkpoint at each; `oms-help` routes from a situation to the right skill.
 
 ## Skills
 

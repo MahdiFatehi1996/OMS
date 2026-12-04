@@ -16,7 +16,7 @@ A **workflow** is a path through the skills. Most paths run along the **main wor
 
 ## The main workflow: idea → ship
 
-The route most work travels. You have an idea and want it built.
+The route most work travels. You have an idea and want it built. Each step stops at its boundary and hands back to you: the interview does not route itself onward, `spec` does not make tickets, `tickets` does not start a build. The arrows below are your hand-offs, not the agent's.
 
 1. **`/documented-interview`** sharpens the idea by interview. Start here whenever you are **working in a working directory**: it's stateful, retaining what it learns in `GLOSSARY.md` and ADRs. (No working directory? Use `/ad-hoc-interview` instead, covered under Standalone. Both run the same `/structured-interview` primitive; `documented-interview` is the one that leaves a paper trail, which makes it the better of the two whenever a repo is there to leave it in.)
 2. **Branch: can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/handoff`** in both directions (a prototype lives in its own directory, which is exactly what `/handoff` is for; see Phase boundaries):

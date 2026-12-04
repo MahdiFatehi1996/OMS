@@ -20,10 +20,10 @@ A skill the model may call on its own or on a human's request.
 _Avoid_: Auto skill
 
 **Workflow**:
-The main path through the skills: `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`. The user-invoked `workflow` skill walks it one **phase** at a time.
+The main path through the skills: `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`. The user-invoked `workflow` skill walks it one **phase** at a time, and every **phase** ends at its own boundary.
 
 **Phase**:
-One chunk of the **workflow** inside a session. The **phase boundary** is where the next move is chosen.
+One chunk of the **workflow** inside a session. The **phase boundary** is where the next move is chosen — by the human: a phase skill stops there and hands back, rather than starting the next phase itself.
 
 **Frontier**:
 The work that is ready now: in an interview, the decisions whose prerequisites are settled; in a swarm build, the tickets with no open blocker.
