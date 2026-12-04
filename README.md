@@ -61,11 +61,23 @@ Use whichever directory your harness scans; the folder shape is the contract. Yo
 https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/oms-build/SKILL.md
 ```
 
-The repository ships no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works.
+The skills ship no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works. The docs site under `docs/` has its own build toolchain; it is not part of installing a skill.
 
 ## Setup
 
 Run `/oms-setup` once per repository. It writes `docs/agents/*.md` and the `## Agent skills` block in `AGENTS.md` or `CLAUDE.md`; the engineering skills read that configuration.
+
+## Docs site
+
+The public site is a VitePress build of `docs/`, published at <https://mahdifatehi1996.github.io/OMS/>. To preview it locally with Node 22:
+
+```bash
+cd docs
+npm ci
+npm run dev
+```
+
+`npm run build` writes the static site to `docs/.vitepress/dist`. Deployment runs through the **Deploy site** workflow. Once per repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 
 ## Workflow
 

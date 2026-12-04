@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="OMS monogram">
+  <rect width="64" height="64" rx="16" fill="#4f46e5"/>
+  <path d="M32 12a20 20 0 1 1-14.14 5.86" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+</svg>
