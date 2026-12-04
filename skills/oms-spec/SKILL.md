@@ -80,6 +80,6 @@ Publishing the spec ends the job. Do not create tickets or start `oms-build` you
 
 Close with one explicit question, naming the best next step:
 
-> Spec published. Best next step: `/oms-tickets`, which splits it into tracer-bullet tickets with their blocking edges; `/oms-build` directly only if it is a single small change. Proceed, adjust the spec, or stop?
+> Spec published. Best next step: run `/oms-tickets` yourself — it splits it into tracer-bullet tickets with their blocking edges; run `/oms-build` yourself directly only if it is a single small change. Proceed, adjust the spec, or stop?
 
-Put it through the interactive question capability when available, and wait. Start the next step only when the user says to, in whatever words: "make tickets", "jump to build".
+Put it through the interactive question capability when available, and wait. You cannot invoke the next skill: when the user says to, in whatever words: "make tickets", "jump to build", print the exact command and tell them to run it themselves.

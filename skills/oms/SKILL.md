@@ -37,12 +37,12 @@ Run one phase at a time. At the end of each phase, print a checkpoint of at most
 - what the next phase will do,
 - what would change if the user chose differently.
 
-Then ask: continue, adjust, or stop. Put that question through the harness's interactive question capability when available (an `ask` tool, a form, a multiple-choice prompt): one form, the three choices, free text for an adjustment. Fall back to plain text only when the harness offers none. Wait for an answer. Never advance on your own. At the review boundary, the optional polish gate below replaces this question. A phase reporting back is not permission for the next one: `/oms-spec` done does not authorize `/oms-tickets`, `/oms-tickets` done does not authorize `/oms-build`, `oms-review` done does not authorize polish or `/oms-retro`, and polish done does not authorize `/oms-retro`.
+Then ask: continue, adjust, or stop. Put that question through the harness's interactive question capability when available (an `ask` tool, a form, a multiple-choice prompt): one form, the three choices, free text for an adjustment. Fall back to plain text only when the harness offers none. Wait for an answer. When the next phase is user-invoked, a yes does not run it: print its exact command and tell the user they must run it themselves, then wait for them to report back. Never advance on your own. At the review boundary, the optional polish gate below replaces this question. A phase reporting back is not permission for the next one: `/oms-spec` done does not authorize `/oms-tickets`, `/oms-tickets` done does not authorize `/oms-build`, `oms-review` done does not authorize polish or `/oms-retro`, and polish done does not authorize `/oms-retro`.
 
 ## Calling phases
 
 - **Call directly** (model-invoked): `oms-structured-interview`, `oms-domain`, `oms-review`, `oms-perfect-docs`. For `oms-review`, pass the fixed point the user names, fix what it finds, and re-run it if the fixes were substantial.
-- **Hand the command to the human and wait** (user-invoked): `/oms-spec`, `/oms-tickets`, `/oms-build`, `/oms-perfect-comments`, `/oms-retro`. Print the exact command and what to pass it, then wait for the user to run it and report back. Do not simulate the phase or write its artifact yourself.
+- **Hand the command to the human and wait** (user-invoked): `/oms-spec`, `/oms-tickets`, `/oms-build`, `/oms-perfect-comments`, `/oms-retro`. Print the exact command and what to pass it, tell the user they must run it themselves, then wait for them to report back. Do not simulate the phase or write its artifact yourself.
 
 Coordination the phase skills do not own:
 
@@ -63,9 +63,9 @@ Check what applies to this effort:
 Put the offer through the interactive question capability as one form: the applicable skills as choices (both, or the one that applies), skip to `/oms-retro`, and free text. Recommend the applicable set, then wait.
 
 - `oms-perfect-docs` is model-invoked: call it directly, scoped to the docs this effort touched.
-- `/oms-perfect-comments` is user-invoked: print the exact command and wait for the user to run it and report back.
+- `/oms-perfect-comments` is user-invoked: print the exact command and tell the user they must run it themselves; wait for them to report back.
 
-After a polish skill reports, return to this gate: run the other skill if it was offered but not run, or go to `/oms-retro`. Print the checkpoint again and wait.
+After a polish skill reports, return to this gate: run the other skill if it was offered but not run — calling `oms-perfect-docs`, printing the `/oms-perfect-comments` command — or go to `/oms-retro`. Print the checkpoint again and wait.
 
 ## Stopping
 

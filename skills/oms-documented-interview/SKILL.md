@@ -14,6 +14,6 @@ The interview is the whole job; the only artifact you write beyond the shared un
 
 Close with one explicit question, naming the best next step:
 
-> Shared understanding reached; GLOSSARY and ADRs are up to date. Best next step: `/oms-spec`, which turns this thread into a spec on the tracker. Proceed, adjust something, or stop?
+> Shared understanding reached; GLOSSARY and ADRs are up to date. Best next step: run `/oms-spec` yourself — it turns this thread into a spec on the tracker. Proceed, adjust something, or stop?
 
-Put it through the interactive question capability when available, and wait. Start the next skill only when the user says to, in whatever words: "write the spec", "make tickets", "jump to build".
+Put it through the interactive question capability when available, and wait. You cannot invoke `/oms-spec`: when the user says to, in whatever words: "write the spec", "make tickets", "jump to build", print the exact command and tell them to run it themselves.

@@ -116,6 +116,6 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 
 When the ticket (solo) or the integration branch (swarm) is built, reviewed, and reported, stop and ask once, naming the best next step:
 
-> Build complete: <what landed> on `<branch>`. Best next step: the optional polish — `oms-perfect-docs` where the change touches a docs site or public exports, `/oms-perfect-comments` where it added or changed comments — then `/oms-retro` in this session if the effort is done; otherwise `/oms-build` the next ready ticket from a clean context. Run the polish, `/oms-retro`, start the next ticket, or stop?
+> Build complete: <what landed> on `<branch>`. Best next step: `oms-perfect-docs` where the change touches a docs site or public exports; you run `/oms-perfect-comments` yourself where it added or changed comments; then you run `/oms-retro` yourself in this session if the effort is done; otherwise you run `/oms-build` yourself on the next ready ticket from a clean context. Run the polish, `/oms-retro`, start the next ticket, or stop?
 
-Put it through the interactive question capability when available, and wait. Do not start `/oms-retro`, the next ticket, or any other skill until the user says to.
+Put it through the interactive question capability when available, and wait. Call `oms-perfect-docs` yourself if the user picks it; you cannot invoke the user-invoked skills: print the exact command for `/oms-perfect-comments`, `/oms-retro`, or `/oms-build` and tell the user to run it themselves.

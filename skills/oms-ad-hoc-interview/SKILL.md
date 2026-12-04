@@ -14,6 +14,6 @@ The interview is the whole job. When you reach a shared understanding, stop and 
 
 Close with one explicit question, naming the best next step:
 
-> Shared understanding reached. Best next step: `/oms-spec`, which turns this thread into a spec on the tracker; if a working directory now exists, `/oms-documented-interview` first. Proceed, adjust something, or stop?
+> Shared understanding reached. Best next step: run `/oms-spec` yourself — it turns this thread into a spec on the tracker; if a working directory now exists, run `/oms-documented-interview` yourself first. Proceed, adjust something, or stop?
 
-Put it through the interactive question capability when available, and wait. Start the next skill only when the user says to, in whatever words: "write the spec", "make tickets", "jump to build".
+Put it through the interactive question capability when available, and wait. You cannot invoke the next skill: when the user says to, in whatever words: "write the spec", "make tickets", "jump to build", print the exact command and tell them to run it themselves.

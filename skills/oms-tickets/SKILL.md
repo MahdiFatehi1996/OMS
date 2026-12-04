@@ -110,6 +110,6 @@ Publishing the tickets ends the job. Do not start `oms-build` yourself.
 
 Close with one explicit question, naming the best next step:
 
-> Tickets published. Best next step: `/oms-build` on the first ready ticket — ticket 01, or whichever has no open blockers. Start it, adjust the breakdown, or stop?
+> Tickets published. Best next step: run `/oms-build` yourself on the first ready ticket — ticket 01, or whichever has no open blockers. Start it, adjust the breakdown, or stop?
 
-Put it through the interactive question capability when available, and wait. Start `oms-build` only when the user says to, in whatever words: "build ticket 01", "jump to build".
+Put it through the interactive question capability when available, and wait. You cannot invoke `oms-build`: when the user says to, in whatever words: "build ticket 01", "jump to build", print the exact command and tell them to run it themselves.

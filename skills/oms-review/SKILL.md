@@ -85,9 +85,9 @@ If `oms-build` or `oms` invoked you, the caller owns the next boundary: return t
 
 Invoked directly, end the job with one explicit question naming the best next step:
 
-> Review complete: <N> Standards findings, <M> Spec findings. Best next step: fix the findings on this branch; then the optional polish, `oms-perfect-docs` where the change touches a docs site or public exports and `/oms-perfect-comments` where it added or changed comments; then `/oms-retro` for the environment. Fix, proceed, or stop?
+> Review complete: <N> Standards findings, <M> Spec findings. Best next step: fix the findings on this branch; then `oms-perfect-docs` where the change touches a docs site or public exports; you run `/oms-perfect-comments` yourself where it added or changed comments; then you run `/oms-retro` yourself for the environment. Fix, proceed, or stop?
 
-Put it through the interactive question capability when available, and wait. Do not start `/oms-retro` or any other skill until the user says to.
+Put it through the interactive question capability when available, and wait. Call `oms-perfect-docs` yourself if the user picks it; you cannot invoke `/oms-perfect-comments` or `/oms-retro`: print the exact command for the one the user chooses and tell them to run it themselves.
 
 ## Why two axes
 
