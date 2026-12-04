@@ -101,7 +101,8 @@ Every skill name begins with `oms`, and each folder name equals its skill name. 
 | `oms-tickets`* | Split a plan into tracer-bullet tickets with blocking edges |
 | `oms-build`* | Build one ticket solo or a whole spec as a swarm, under the ub-mode gates |
 | `oms-review` | Standards and Spec review over a fixed point |
-| `oms-perfect-comments`* | Audit comments, ratchet the rest, and leave a repo-local delete skill |
+| `oms-perfect-docs` | Optional polish: take a docs site to its target state, with checks |
+| `oms-perfect-comments`* | Optional polish: audit comments, ratchet the rest, leave a repo-local delete skill |
 | `oms-retro`* | Retro the agent environment, not the code |
 | `oms-tdd` | Red-green-refactor reference |
 | `oms-pr` | PR body with the smallest useful evidence |
@@ -121,7 +122,6 @@ Every skill name begins with `oms`, and each folder name equals its skill name. 
 | `oms-domain` | Sharpen domain terms; write GLOSSARY and ADRs |
 | `oms-codebase-design` | Deep-module vocabulary |
 | `oms-improve-codebase-architecture`* | Survey deepening opportunities |
-| `oms-perfect-docs` | Target state for a docs site, with checks |
 | `oms-research` | Background research from primary sources |
 | `oms-prototype` | Throwaway code for one design question |
 | `oms-questionnaire`* | Questionnaire for knowledge held elsewhere |
