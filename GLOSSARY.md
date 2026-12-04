@@ -25,6 +25,9 @@ The main path through the skills: `documented-interview` → `spec` → `tickets
 **Phase**:
 One chunk of the **workflow** inside a session. The **phase boundary** is where the next move is chosen — by the human: a phase skill stops there and hands back, rather than starting the next phase itself.
 
+**Gate**:
+The question a skill asks at its **phase boundary**, naming the best next step and waiting for the answer. It uses the harness's interactive question form when there is one, and plain text otherwise.
+
 **Frontier**:
 The work that is ready now: in an interview, the decisions whose prerequisites are settled; in a swarm build, the tickets with no open blocker.
 

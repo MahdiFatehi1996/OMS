@@ -65,7 +65,7 @@ Run `/setup` once per repository. It writes `docs/agents/*.md` and the `## Agent
 
 `documented-interview` → `spec` → `tickets` → `build` (solo or swarm) → `review` → `retro`
 
-Each skill on that path stops at its own boundary: the interview ends at the shared understanding, `spec` at the published spec, `tickets` at the published tickets, `build` at its report, `review` at its findings, `retro` at its candidates. The next stage starts only when you ask for it, never on the agent's own. The `workflow` skill walks the same hand-offs with a checkpoint at each; `oms-help` routes from a situation to the right skill.
+Each skill on that path stops at its own boundary: the interview ends at the shared understanding, `spec` at the published spec, `tickets` at the published tickets, `build` at its report, `review` at its findings, `retro` at its candidates. The next stage starts only when you ask for it, never on the agent's own. Every question, boundaries included, goes through the harness's interactive question form when it has one and falls back to plain text otherwise. The `workflow` skill walks the same hand-offs with a checkpoint at each; `oms-help` routes from a situation to the right skill.
 
 ## Skills
 
