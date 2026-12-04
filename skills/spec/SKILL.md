@@ -73,3 +73,7 @@ A description of the things that are out of scope for this spec.
 Any further notes about the feature.
 
 </spec-template>
+
+## Stop at the spec
+
+Publishing the spec ends the job. Do not create tickets or start `build` on your own: do not call them, and do not print their commands as the obvious next step. Move on only when the user says to, in whatever words: "make tickets", "jump to build".
