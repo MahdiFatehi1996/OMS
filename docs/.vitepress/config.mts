@@ -8,6 +8,7 @@ import {
 } from '../scripts/skills.mjs'
 import { displayVersion } from '../scripts/version.mjs'
 import {
+  OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_URL,
   OG_IMAGE_WIDTH,
@@ -15,6 +16,7 @@ import {
   SITE_BASE,
   SITE_DESCRIPTION,
   SITE_HOSTNAME,
+  SITE_LANG,
   SITE_NAME,
   siteUrl,
 } from '../scripts/site.mjs'
@@ -38,7 +40,7 @@ const skillsSidebar = [
 ]
 
 export default defineConfig({
-  lang: 'en-US',
+  lang: SITE_LANG,
   title: SITE_NAME,
   description: SITE_DESCRIPTION,
   base,
@@ -71,13 +73,13 @@ export default defineConfig({
       ['meta', { property: 'og:image', content: OG_IMAGE_URL }],
       ['meta', { property: 'og:image:width', content: String(OG_IMAGE_WIDTH) }],
       ['meta', { property: 'og:image:height', content: String(OG_IMAGE_HEIGHT) }],
-      ['meta', { property: 'og:image:alt', content: `${SITE_NAME} — engineering skills for coding agents` }],
+      ['meta', { property: 'og:image:alt', content: OG_IMAGE_ALT }],
       ['meta', { property: 'og:site_name', content: SITE_NAME }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
       ['meta', { name: 'twitter:title', content: socialTitle }],
       ['meta', { name: 'twitter:description', content: description }],
       ['meta', { name: 'twitter:image', content: OG_IMAGE_URL }],
-      ['meta', { name: 'twitter:image:alt', content: `${SITE_NAME} — engineering skills for coding agents` }],
+      ['meta', { name: 'twitter:image:alt', content: OG_IMAGE_ALT }],
     ]
   },
   themeConfig: {
