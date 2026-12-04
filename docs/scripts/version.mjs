@@ -1,6 +1,6 @@
 export const DEV_VERSION = 'dev'
 
-const SEMVER_TAG = /^v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/
+const SEMVER_TAG = /(?:^|[^0-9A-Za-z])v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/
 
 /**
  * Turn the release tag supplied at build time into the version shown on the
