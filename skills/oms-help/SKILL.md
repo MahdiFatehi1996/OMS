@@ -1,10 +1,10 @@
 ---
-name: ask-mahdi
-description: Ask which skill or workflow fits your situation. A router over the skills in this repo.
+name: oms-help
+description: Ask which OMS skill or workflow fits your situation. A router over the skills in this repo.
 disable-model-invocation: true
 ---
 
-# Ask Mahdi
+# OMS Help
 
 You don't remember every skill, so ask.
 

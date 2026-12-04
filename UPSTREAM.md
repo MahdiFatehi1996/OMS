@@ -15,7 +15,7 @@ This is a standalone derivative, not a GitHub fork. The renames make automated u
 
 | Upstream | Here |
 | --- | --- |
-| `ask-matt` | `ask-mahdi` |
+| `ask-matt` | `oms-help` |
 | `code-review` | `review` |
 | `codebase-design` | `codebase-design` |
 | `diagnosing-bugs` | `diagnose` |

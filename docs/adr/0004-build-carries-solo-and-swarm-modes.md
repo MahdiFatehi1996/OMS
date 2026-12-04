@@ -4,4 +4,4 @@ Context: `build` and `swarm` were separate user-invoked skills, which duplicated
 
 **Considered options**: keep two skills and have `build` tell the human to run `/swarm` (a user-invoked skill cannot call another, so the handoff is a dead end); make `build` model-invoked so it can call a user-invoked `swarm` (surrenders the deliberate-invocation guard on a heavy phase).
 
-**Consequences**: swarm is a build mode, not a separate entry point. The gate text has one home. Deleting `swarm` breaks any external reference to `/swarm`, so the README, `ask-mahdi`, and `workflow` name `/build` only.
+**Consequences**: swarm is a build mode, not a separate entry point. The gate text has one home. Deleting `swarm` breaks any external reference to `/swarm`, so the README, `oms-help`, and `workflow` name `/build` only.
