@@ -9,7 +9,7 @@
     "build": "vitepress build",
     "postbuild": "node scripts/check-routes.mjs",
     "preview": "vitepress preview",
-    "test": "node --test scripts/skills.test.mjs scripts/routes.test.mjs",
+    "test": "node --test scripts/skills.test.mjs scripts/routes.test.mjs scripts/version.test.mjs",
     "check:routes": "node scripts/check-routes.mjs"
   },
   "devDependencies": {
