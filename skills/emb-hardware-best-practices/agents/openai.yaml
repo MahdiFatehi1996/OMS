@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Hardware"
+  short_description: "Datasheets, registers, timers, and bring-up"

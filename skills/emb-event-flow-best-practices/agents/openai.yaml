@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Event Flow"
+  short_description: "State machines, watchdogs, and main loops"

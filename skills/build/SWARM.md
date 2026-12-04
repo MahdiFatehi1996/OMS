@@ -28,8 +28,8 @@ Every implementer works under the gates in `SKILL.md`. Read that section and pas
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
-   - receives the **Quality gates** section from `SKILL.md` verbatim in its brief;
-   - calls the Skill tool with `tdd` to build the ticket;
+   - receives the **Quality gates** section from `SKILL.md` verbatim in its brief, and the embedded practice names when the spec has them;
+   - calls the Skill tool with `tdd` to build the ticket, and with each selected `emb-*-best-practices` skill before writing embedded code;
    - merges the integration branch tip into its own branch before reporting done
 
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Debugging"
+  short_description: "Hard faults and release-only bugs"

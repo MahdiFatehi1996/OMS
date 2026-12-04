@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Math"
+  short_description: "Fixed point, filters, and scaling"

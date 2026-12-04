@@ -93,7 +93,7 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 | --- | --- |
 | `spec`* | Turn the conversation into a spec on the tracker |
 | `tickets`* | Split a plan into tracer-bullet tickets with blocking edges |
-| `build`* | Build one ticket solo or a whole spec as a swarm, under the ub-mode gates |
+| `build` | Build one ticket solo or a whole spec as a swarm, under the ub-mode gates |
 | `review` | Standards and Spec review over a fixed point |
 | `perfect-comments`* | Audit comments, ratchet the rest, and leave a repo-local delete skill |
 | `retro`* | Retro the agent environment, not the code |
@@ -124,6 +124,10 @@ Skills marked `*` are user-invoked (`disable-model-invocation: true`); the rest 
 | `rephrase`* | Re-pitch a message that did not land |
 | `teach`* | Learn a topic across sessions |
 | `writing` | Reference for documents agents consume |
+
+### Embedded
+
+Ten `emb-*-best-practices` skills cover embedded firmware. `embedded-build` selects only the ones the work needs; `build` calls it automatically, and `/embedded-build` starts the same path directly. See [docs/embedded-skills.md](docs/embedded-skills.md).
 
 ## License
 

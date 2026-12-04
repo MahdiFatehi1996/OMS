@@ -24,7 +24,7 @@ State the goal in one sentence. If the effort plainly exceeds one session's cont
 | 1. Interview | `structured-interview` + `domain` | shared understanding, GLOSSARY/ADR updates |
 | 2. Spec | `/spec` | a spec published to the tracker |
 | 3. Tickets | `/tickets` | tracer-bullet tickets with blocking edges |
-| 4. Build | `/build` | code on a branch, solo or as a swarm |
+| 4. Build | `build` | code on a branch, solo or as a swarm |
 | 5. Review | `review` | Standards + Spec findings, fixed |
 | 6. Retro | `/retro` | environment improvements, not code changes |
 
@@ -42,8 +42,8 @@ Then ask: continue, adjust, or stop. Wait for an answer. Never advance on your o
 
 Some phase skills are user-invoked, so only the human can start them. Others are model-invoked, so this skill calls them directly.
 
-- **Call directly** (model-invoked): `structured-interview`, `domain`, `review`.
-- **Hand the command to the human and wait** (user-invoked): `/spec`, `/tickets`, `/build`, `/retro`.
+- **Call directly** (model-invoked): `structured-interview`, `domain`, `build`, `review`.
+- **Hand the command to the human and wait** (user-invoked): `/spec`, `/tickets`, `/retro`.
 
 For a handed-off phase, print the exact command and what to pass it, then wait for the user to run it and report back. Do not simulate the phase or write its artifact yourself.
 
@@ -55,12 +55,12 @@ For a handed-off phase, print the exact command and what to pass it, then wait f
 
 **3. Tickets.** Hand over `/tickets`. Require blocking edges. If the spec is a single small change, the tickets may collapse to one; that is allowed.
 
-**4. Build.** Hand over `/build`. It asks solo or swarm when both are viable:
+**4. Build.** Call the Skill tool with `build`. It asks solo or swarm when both are viable:
 
 - **Solo** when the work is one ticket or one session, or when the user wants to drive each ticket.
 - **Swarm** when the spec has a task graph and the user wants parallel implementers on one integration branch.
 
-Pass the ticket or the spec and let `/build` choose; do not answer the mode question for the user. Between solo tickets, tell the user to clear the context and start the next ticket from its file.
+Pass the ticket or the spec and let `build` choose; do not answer the mode question for the user. Between solo tickets, tell the user to clear the context and start the next ticket from its file.
 
 **5. Review.** Call the Skill tool with `review` against the fixed point the user names: the ticket branch, the integration branch, or the merge-base. Fix the findings, then re-run review if the fixes were substantial.
 

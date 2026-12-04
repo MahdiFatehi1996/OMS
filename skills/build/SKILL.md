@@ -1,10 +1,15 @@
 ---
 name: build
-description: "Build a ticket solo or a spec as a swarm, under the ub-mode quality gates. Asks which mode when both are viable."
-disable-model-invocation: true
+description: "Build a ticket solo or a spec as a swarm, under the ub-mode quality gates. Use only when the user explicitly asks to build, implement, or ship a ticket or spec. Asks which mode when both are viable."
 ---
 
 Build the work described by the user in the spec, tickets, or ticket reference.
+
+## Embedded work
+
+If the repo or the work is embedded firmware — MCU SDK, HAL, linker scripts, board headers, register access, ISRs, RTOS, on-target tests — call the Skill tool with "embedded-build" before choosing the mode. It loads only the `emb-*-best-practices` skills the work touches; apply them alongside the quality gates below.
+
+If the conversation already contains an `Embedded practices:` line from `embedded-build`, reuse that selection and continue. Otherwise call it now.
 
 ## Choose the mode
 

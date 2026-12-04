@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Connectivity"
+  short_description: "OTA, protocols, security, and rollout"

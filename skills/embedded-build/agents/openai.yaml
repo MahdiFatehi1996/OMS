@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Build"
+  short_description: "Select embedded best practices for a build"

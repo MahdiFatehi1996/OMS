@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Architecture"
+  short_description: "Firmware structure, seams, and interfaces"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Embedded Power"
+  short_description: "Current measurement and sleep design"
