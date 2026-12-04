@@ -1,5 +1,6 @@
 ---
 layout: home
+description: OMS is a workflow of engineering skills for coding agents — interview, spec, tickets, gated build, review, and retro. Install with npx skills or copy a folder.
 hero:
   name: OMS
   text: Engineering skills for coding agents
@@ -22,6 +23,8 @@ features:
   - title: A folder, not a package
     details: A skill is a folder with a SKILL.md. Install with npx skills or copy it; there is no plugin, package, or installer.
 ---
+
+<main id="main-content">
 
 ## The workflow
 
@@ -49,3 +52,5 @@ npx skills@latest add MahdiFatehi1996/OMS
 - **No lock-in** — plain Markdown skill folders, MIT licensed.
 
 Browse the [skill catalogue](/skills/) and [install page](/install), or read the [README](https://github.com/MahdiFatehi1996/OMS#readme) for the source tables. Attribution and provenance live in [NOTICE](https://github.com/MahdiFatehi1996/OMS/blob/main/NOTICE), [UPSTREAM](https://github.com/MahdiFatehi1996/OMS/blob/main/UPSTREAM.md), and the [LICENSE](https://github.com/MahdiFatehi1996/OMS/blob/main/LICENSE).
+
+</main>
