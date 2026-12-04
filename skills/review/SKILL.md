@@ -89,8 +89,6 @@ Invoked directly, end the job with one explicit question naming the best next st
 
 Put it through the interactive question capability when available, and wait. Do not start `/retro` or any other skill until the user says to.
 
-Reviewing and fixing are separate: this skill reports, it does not fix. Fixes happen after the report — by whoever invoked the review (`build` fixes in the same context or through a fresh implementer subagent; `workflow` fixes, then re-runs the review if the changes were substantial), or by this session when the user chooses fix here, after which the review is re-run and the gate asked again.
-
 ## Why two axes
 
 A change can pass one axis and fail the other:

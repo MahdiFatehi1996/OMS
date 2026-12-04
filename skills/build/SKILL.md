@@ -110,7 +110,7 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 1. Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 3. Commit your work to the current branch.
-4. Call the Skill tool with "review" to review the work. Fix what it finds, and commit the fixes on top. Then the closing gate below applies.
+4. Call the Skill tool with "review" to review the work. Commit any fixes on top.
 
 ## Stop after the build
 
