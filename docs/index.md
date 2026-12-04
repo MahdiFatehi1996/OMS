@@ -1,5 +1,6 @@
 ---
 layout: home
+description: OMS is a workflow of engineering skills for coding agents — interview, spec, tickets, gated build, review, and retro. Install with npx skills or copy a folder.
 hero:
   name: OMS
   text: Engineering skills for coding agents
@@ -10,7 +11,7 @@ hero:
   actions:
     - theme: brand
       text: Install
-      link: '#install'
+      link: /install
     - theme: alt
       text: View on GitHub
       link: https://github.com/MahdiFatehi1996/OMS
@@ -23,11 +24,17 @@ features:
     details: A skill is a folder with a SKILL.md. Install with npx skills or copy it; there is no plugin, package, or installer.
 ---
 
+<main id="main-content">
+
 ## The workflow
 
 <WorkflowDiagram />
 
+Read the [workflow guide](/workflow) for each phase's output, who starts it, and the gate that ends it.
+
 Every phase ends at its own boundary: the agent hands back and asks before starting the next one. `/oms` coordinates the whole path; each phase skill also runs on its own. `/oms-build` in particular needs none of the earlier skills or their output: hand it a request, a pasted spec, or tickets and it asks mode, branch, and PR.
+
+New to the terms? [Concepts](/concepts) defines skill, harness, user-invoked, model-invoked, workflow, phase, gate, and tracker.
 
 ## Install {#install}
 
@@ -35,13 +42,7 @@ Every phase ends at its own boundary: the agent hands back and asks before start
 npx skills@latest add MahdiFatehi1996/OMS
 ```
 
-`npx skills` detects your agents and asks which skills to install. To target one harness:
-
-```bash
-npx skills@latest add MahdiFatehi1996/OMS -a claude-code
-```
-
-Add `-g` to install for your user instead of the project, or `--skill <name>` to install a single skill. A skill is a folder containing a `SKILL.md`; copying that folder into the directory your harness scans works too.
+`npx skills` detects your agents and asks which skills to install. The [install page](/install) covers the harness variants, `-g` and `--skill`, copying a folder, and updates.
 
 ## What you get
 
@@ -50,4 +51,6 @@ Add `-g` to install for your user instead of the project, or `--skill <name>` to
 - **Review** — Standards and Spec findings, fixed before polish.
 - **No lock-in** — plain Markdown skill folders, MIT licensed.
 
-Read the [README](https://github.com/MahdiFatehi1996/OMS#readme) for the full catalogue and harness paths. Attribution and provenance live in [NOTICE](https://github.com/MahdiFatehi1996/OMS/blob/main/NOTICE), [UPSTREAM](https://github.com/MahdiFatehi1996/OMS/blob/main/UPSTREAM.md), and the [LICENSE](https://github.com/MahdiFatehi1996/OMS/blob/main/LICENSE).
+Browse the [skill catalogue](/skills/) and [install page](/install), or read the [README](https://github.com/MahdiFatehi1996/OMS#readme) for the source tables. Attribution and provenance live in [NOTICE](https://github.com/MahdiFatehi1996/OMS/blob/main/NOTICE), [UPSTREAM](https://github.com/MahdiFatehi1996/OMS/blob/main/UPSTREAM.md), and the [LICENSE](https://github.com/MahdiFatehi1996/OMS/blob/main/LICENSE).
+
+</main>
