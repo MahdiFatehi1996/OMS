@@ -1,6 +1,6 @@
 ---
 name: oms-build
-description: "Build a ticket solo or a spec as a swarm, under the ub-mode quality gates. Asks which mode when both are viable, and whether to build on the current branch or a new one."
+description: "Build a ticket solo or a whole spec as a swarm, under the ub-mode quality gates. Asks which mode when unclear, and whether to build on the current branch or a new one and to open a PR."
 disable-model-invocation: true
 ---
 
@@ -10,31 +10,38 @@ Build the work described by the user in the spec, tickets, or ticket reference.
 
 Two modes share one set of quality gates:
 
-- **Solo** — one ticket or one small change, built here in the current context.
-- **Swarm** — a whole spec, built from its ticket graph on one integration branch, with an implementer subagent per ready ticket.
+- **Solo** — a specific ticket, an effort that has only one ticket, or one small change, built here in the current context.
+- **Swarm** — the whole spec: every ticket in its task graph, built on one integration branch with an implementer subagent per ready ticket.
 
-Choose from what the user supplied; ask only when both are viable:
+Swarm is only for implementing the whole spec, all its tickets at once. Never offer it for a single ticket; solo is the mode when the work is one ticket, whether the user named it or it is the only one there is.
 
 | Input | Mode |
 | --- | --- |
-| A ticket reference, or one ticket's worth of work | Solo |
-| A spec, or a set of tickets with blocking edges | Ask |
+| A spec, or every ticket in a set with blocking edges | Swarm |
+| A specific ticket reference, the only ticket in the effort, or one small change | Solo |
 | `solo` or `swarm` named in the invocation | That mode |
+
+If the input is a ticket set and the user has not said whether they want the whole spec or one ticket, ask. Otherwise the input determines the mode.
 
 Before offering swarm, check its prerequisites: the repo is configured (`/oms-setup`), the tickets and their blocking edges are readable, and the harness can run subagents in the background. If one is missing, name it and offer solo instead.
 
-When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, the branch, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
+When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, the branch and delivery, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 For solo, follow **Solo build** below. For swarm, read `SWARM.md` in this skill's folder and follow it.
 
-## Choose the branch
+## Choose the branch and delivery
 
-Ask before the first edit, in both modes: build on the current branch, or on a new branch cut from HEAD? Show the current branch name (`git branch --show-current`) and the name you would give a new one. Wait for the answer. Put it through the interactive question capability when available; plain text otherwise.
+Ask before the first edit, in both modes, in one form:
 
-- **Solo** — commit to the chosen branch.
-- **Swarm** — the chosen branch is the integration branch: cut it from HEAD when new, use it as it stands when current. If the current branch is a shared or protected one, name that risk once, then follow the user's choice.
+1. Build on the current branch, or on a new branch cut from HEAD? Show the current branch (`git branch --show-current`) and the name you would give a new one.
+2. Deliver as a pull request, or just commit to the branch?
+
+Wait for the answers. Put the questions through the interactive question capability when available; plain text otherwise. If the repo only closes work through PRs, say so when asking.
+
+- **Solo** — commit to the chosen branch. With a PR, the branch must differ from the base: when the current branch is the base, a new branch is required. Write the body with the Skill tool `oms-pr`, then open the PR from that branch with the tracker's PR operation.
+- **Swarm** — the chosen branch is the integration branch: cut it from HEAD when new, use it as it stands when current. With a PR, open a draft after the first merge (a branch with no commits ahead of the base cannot open one), using a body from `oms-pr`, marked as closing the spec and its tickets; mark it ready after review. If the current branch is a shared or protected one, name that risk once, then follow the user's choice.
 
 ## Quality gates (ub-mode)
 
@@ -125,8 +132,9 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 
 1. Call the Skill tool with "oms-tdd" where possible, at pre-agreed seams.
 2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.
-3. Commit your work to the branch chosen in **Choose the branch**.
+3. Commit your work to the branch chosen in **Choose the branch and delivery**.
 4. Call the Skill tool with "oms-review" to review the work. Commit any fixes on top, then mark the review item done.
+5. If the user chose a PR, call the Skill tool with "oms-pr" to write the body, then open the PR from the chosen branch with the tracker's PR operation. Otherwise stop at the committed branch.
 
 ## Stop after the build
 

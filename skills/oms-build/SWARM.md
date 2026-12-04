@@ -24,7 +24,7 @@ Every implementer works under the gates in `SKILL.md`. Read that section and pas
 
 2. (optional) Use an **exploration subagent** to conduct any exploration required by the tickets - relevant codebase files or external documentation. Ensure the exploration subagent can save files - it should save its markdown notes in a directory outside the repo, accessible by all future subagents. This lets **implementer subagents** focus on implementation rather than exploration.
 
-3. Create the integration branch chosen in `SKILL.md` **Choose the branch**: a new branch cut from HEAD, or the current branch when the user chose it. If the issue tracker closes work through PRs, or the user asks for one, open a draft PR after the first merge in step 5 (a branch with no commits ahead of main can't open one), marked as closing the spec and tickets.
+3. Create the integration branch chosen in `SKILL.md` **Choose the branch and delivery**: a new branch cut from HEAD, or the current branch when the user chose it. If the user chose a PR, open a draft PR after the first merge in step 5 (a branch with no commits ahead of the base can't open one), using a body from the Skill tool `oms-pr`, marked as closing the spec and tickets.
 
 4. Use a fresh **implementer subagent** for each ticket, each in its own worktree on its own branch. Each implementer subagent:
    - confirms its worktree is based on the integration branch before starting, and resets onto it if not;
@@ -38,6 +38,6 @@ Every implementer works under the gates in `SKILL.md`. Read that section and pas
 
 7. Once all tickets are complete, call the Skill tool with `oms-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**, then mark the review item done.
 
-8. If a draft PR exists, comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
+8. If the user chose a PR, comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
 9. Clean up all **implementer subagent** worktrees. Then stop at the closing gate in `SKILL.md`: do not start `/oms-retro` or a new effort on your own.
