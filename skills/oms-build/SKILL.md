@@ -1,6 +1,6 @@
 ---
 name: oms-build
-description: "Build a ticket solo or a whole spec as a swarm, under the ub-mode quality gates. Asks which mode when unclear, and whether to build on the current branch or a new one and to open a PR."
+description: "Build a ticket solo or a whole spec as a swarm, under the ub-mode quality gates. Always asks solo or swarm, which branch to build on, and whether to open a PR."
 disable-model-invocation: true
 ---
 
@@ -13,19 +13,20 @@ Two modes share one set of quality gates:
 - **Solo** — a specific ticket, an effort that has only one ticket, or one small change, built here in the current context.
 - **Swarm** — the whole spec: every ticket in its task graph, built on one integration branch with an implementer subagent per ready ticket.
 
-Swarm is only for implementing the whole spec, all its tickets at once. Never offer it for a single ticket; solo is the mode when the work is one ticket, whether the user named it or it is the only one there is.
+Always ask which mode before the first edit and let the user choose the path; do not infer it from the input. Recommend the mode that fits what they passed:
 
-| Input | Mode |
+| Input | Recommend |
 | --- | --- |
 | A spec, or every ticket in a set with blocking edges | Swarm |
 | A specific ticket reference, the only ticket in the effort, or one small change | Solo |
-| `solo` or `swarm` named in the invocation | That mode |
 
-If the input is a ticket set and the user has not said whether they want the whole spec or one ticket, ask. Otherwise the input determines the mode.
+The only time you skip the question is when the user named `solo` or `swarm` in the invocation: that is an explicit choice, not an inference.
+
+Swarm is only for implementing the whole spec, all its tickets at once. Never offer it for a single ticket; solo is the mode when the work is one ticket, whether the user named it or it is the only one there is.
 
 Before offering swarm, check its prerequisites: the repo is configured (`/oms-setup`), the tickets and their blocking edges are readable, and the harness can run subagents in the background. If one is missing, name it and offer solo instead.
 
-When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, the branch and delivery, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
+When you ask, give the tradeoff in one line and name your recommendation: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, the branch and delivery, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 

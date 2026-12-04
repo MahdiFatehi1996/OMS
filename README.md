@@ -111,7 +111,7 @@ Every skill name begins with `oms`, and each folder name equals its skill name. 
 | --- | --- |
 | `oms-spec`* | Turn the conversation into a spec on the tracker |
 | `oms-tickets`* | Split a plan into tracer-bullet tickets with blocking edges |
-| `oms-build`* | Build one ticket solo or the whole spec as a swarm, under the ub-mode gates; asks which branch and whether to open a PR |
+| `oms-build`* | Build one ticket solo or the whole spec as a swarm, under the ub-mode gates; asks solo or swarm, which branch, and whether to open a PR |
 | `oms-review` | Standards and Spec review over a fixed point |
 | `oms-perfect-docs` | Optional polish: take a docs site to its target state, with checks |
 | `oms-perfect-comments`* | Optional polish: audit comments, ratchet the rest, leave a repo-local delete skill |
