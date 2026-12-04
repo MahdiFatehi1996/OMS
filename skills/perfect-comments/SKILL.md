@@ -61,7 +61,7 @@ Do not ban comments globally. A blanket rule deletes legal headers and public AP
 Write a project-local `delete-comment` skill into the repository's skills root so the next run starts from this repository's settings instead of rediscovering them.
 
 - Use the root the repository already uses: `.claude/skills/`, `.codex/skills/`, `.agents/skills/`, `.cursor/skills/`, or `.grok/skills/`.
-- If no root exists, ask which harness the repository targets. If the user does not care, create `.agents/skills/delete-comment/` and say so.
+- If no root exists, ask which harness the repository targets, through the harness's interactive question capability when available; plain text otherwise. If the user does not care, create `.agents/skills/delete-comment/` and say so.
 - Copy this procedure into `delete-comment/SKILL.md`. Replace the generic scope, exclusions, ADR path, tracker, and ratchet command with the values this run used.
 - Give it `name: delete-comment`, `disable-model-invocation: true`, and a one-line human-facing description.
 - Record the ratchet command and the path to its allowlist.

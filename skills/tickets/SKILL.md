@@ -53,7 +53,7 @@ Ask the user:
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
 
-Iterate until the user approves the breakdown.
+Iterate until the user approves the breakdown. Put the quiz through the harness's interactive question capability when available (one form, a control per question); plain text otherwise.
 
 ### 5. Publish the tickets to the configured tracker
 

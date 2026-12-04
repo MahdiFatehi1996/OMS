@@ -23,7 +23,7 @@ Choose from what the user supplied; ask only when both are viable:
 
 Before offering swarm, check its prerequisites: the repo is configured (`/setup`), the tickets and their blocking edges are readable, and the harness can run subagents in the background. If one is missing, name it and offer solo instead.
 
-When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer.
+When you ask, give the tradeoff in one line: solo builds one ticket with you in control; swarm builds the whole graph in parallel on one integration branch. Wait for the answer. Every question here — the mode, an ambiguous reference — goes through the harness's interactive question capability when available; plain text otherwise.
 
 For solo, follow **Solo build** below. For swarm, read `SWARM.md` in this skill's folder and follow it.
 
