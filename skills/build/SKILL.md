@@ -111,3 +111,11 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 3. Commit your work to the current branch.
 4. Call the Skill tool with "review" to review the work. Commit any fixes on top.
+
+## Stop after the build
+
+When the ticket (solo) or the integration branch (swarm) is built, reviewed, and reported, stop and ask once, naming the best next step:
+
+> Build complete: <what landed> on `<branch>`. Best next step: `/retro` in this session if the effort is done; otherwise `/build` the next ready ticket from a clean context. Run `/retro`, start the next ticket, or stop?
+
+Put it through the interactive question capability when available, and wait. Do not start `/retro`, the next ticket, or any other skill until the user says to.

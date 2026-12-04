@@ -40,4 +40,4 @@ Every implementer works under the gates in `SKILL.md`. Read that section and pas
 
 8. If a draft PR exists, comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
-9. Clean up all **implementer subagent** worktrees.
+9. Clean up all **implementer subagent** worktrees. Then stop at the closing gate in `SKILL.md`: do not start `/retro` or a new effort on your own.
