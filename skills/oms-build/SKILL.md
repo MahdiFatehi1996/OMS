@@ -1,10 +1,10 @@
 ---
 name: oms-build
-description: "Build a ticket solo or a whole spec as a swarm, under the ub-mode quality gates. Always asks solo or swarm, which branch to build on, and whether to open a PR."
+description: "Build work from a request, ticket, or spec, under the ub-mode quality gates; works without the interview, spec, and tickets phases. Always asks solo or swarm, which branch to build on, and whether to open a PR."
 disable-model-invocation: true
 ---
 
-Build the work described by the user in the spec, tickets, or ticket reference.
+Build the work described by the user, however it arrives: a pasted spec, tickets, a ticket reference, or a request made directly in this session. The skill stands alone and works outside `/oms`: it needs no interview, spec, or tickets, and asks for whatever it needs before the first edit.
 
 ## Choose the mode
 

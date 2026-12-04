@@ -18,6 +18,8 @@ The intended way in is **`/oms`**. It walks the workflow one phase at a time: in
 
 The coordinator is convenience, not a dependency. Every phase is also a standalone skill, so call `/oms-build`, `/oms-review`, `/oms-perfect-comments`, or any other directly when that is the one you need. Installing `oms` alone gives you the coordinator; install the skills it names to give it phases to coordinate.
 
+`/oms-build` in particular works outside the workflow: give it a request, a pasted spec, tickets, or a ticket reference and it asks mode, branch, and PR without an interview, spec, or ticket set.
+
 ## Install
 
 ### With npx
