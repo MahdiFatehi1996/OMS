@@ -28,7 +28,22 @@ jobs:
           cache: npm
           cache-dependency-path: docs/package-lock.json
       - run: npm ci
-      - run: npm run build
+      - run: npm test
+      - name: Resolve site version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${RELEASE_TAG:-}"
+          if [ -z "$version" ]; then
+            version="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
+          fi
+          echo "value=${version:-dev}" >> "$GITHUB_OUTPUT"
+      - name: Build site
+        env:
+          OMS_VERSION: ${{ steps.version.outputs.value }}
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/.vitepress/dist
