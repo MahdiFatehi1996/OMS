@@ -79,6 +79,16 @@ Present the two reports under `## Standards` and `## Spec` headings, verbatim or
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
+## Stop after the review
+
+If `build` or `workflow` invoked you, the caller owns the next boundary: return the reports and ask nothing.
+
+Invoked directly, end the job with one explicit question naming the best next step:
+
+> Review complete: <N> Standards findings, <M> Spec findings. Best next step: fix the findings on this branch, then `/retro` for the environment; if there is nothing to fix, `/retro` now. Fix, proceed, or stop?
+
+Put it through the interactive question capability when available, and wait. Do not start `/retro` or any other skill until the user says to.
+
 ## Why two axes
 
 A change can pass one axis and fail the other:

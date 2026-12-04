@@ -36,7 +36,7 @@ Run one phase at a time. At the end of each phase, print a checkpoint of at most
 - what the next phase will do,
 - what would change if the user chose differently.
 
-Then ask: continue, adjust, or stop. Wait for an answer. Never advance on your own. A phase reporting back is not permission for the next one: `/spec` done does not authorize `/tickets`, and `/tickets` done does not authorize `/build`.
+Then ask: continue, adjust, or stop. Wait for an answer. Never advance on your own. A phase reporting back is not permission for the next one: `/spec` done does not authorize `/tickets`, `/tickets` done does not authorize `/build`, and `review` done does not authorize `/retro`.
 
 ## Calling phases
 
@@ -64,9 +64,9 @@ A shared understanding is the boundary: print the checkpoint and wait. Do not ha
 
 Pass the ticket or the spec and let `/build` choose; do not answer the mode question for the user. Between solo tickets, tell the user to clear the context and start the next ticket from its file.
 
-**5. Review.** Call the Skill tool with `review` against the fixed point the user names: the ticket branch, the integration branch, or the merge-base. Fix the findings, then re-run review if the fixes were substantial.
+**5. Review.** Call the Skill tool with `review` against the fixed point the user names: the ticket branch, the integration branch, or the merge-base. Fix the findings, then re-run review if the fixes were substantial. Print the checkpoint and wait: a finished review does not authorize `/retro`.
 
-**6. Retro.** Hand over `/retro` in the same session, before any clear. It looks at the environment, not the code.
+**6. Retro.** Hand over `/retro` in the same session, before any clear. It looks at the environment, not the code. Retro is the last phase: after it reports, print the checkpoint and stop — start no new effort without the user.
 
 ## Stopping
 

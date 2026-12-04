@@ -42,3 +42,11 @@ You have access to several files in the repo:
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing` skill.
+
+## Stop after the retro
+
+The retro is the end of the workflow. Present the candidates, then close with one explicit question naming the best next step:
+
+> Retro complete: <N> candidates; the top one is <X>. Best next step: apply the accepted environment changes now, then start the next effort from a clean context. Apply, choose another candidate, or stop?
+
+Put it through the interactive question capability when available, and wait. Make no environment change and start no new skill until the user says to.
