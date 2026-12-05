@@ -2,6 +2,8 @@
 
 Oh My Skills. Engineering skills for coding agents: sharpen the problem in an interview, write the spec, slice it into tickets, build test-first under quality gates, review, optionally polish docs and comments, then retro the environment. Intended entry point: `/oms`.
 
+Docs: <https://mahdifatehi1996.github.io/OMS/>
+
 Derived from [mattpocock/skills](https://github.com/mattpocock/skills) and [unclebob/ub-mode](https://github.com/unclebob/ub-mode), both MIT. Renames and changes are recorded in [UPSTREAM.md](UPSTREAM.md).
 
 ## Why this repo
@@ -63,42 +65,17 @@ Use whichever directory your harness scans; the folder shape is the contract. Yo
 https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/oms-build/SKILL.md
 ```
 
-The skills ship no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works. The docs site under `docs/` has its own build toolchain; it is not part of installing a skill. See [ADR-0006](docs/adr/0006-public-docs-site-with-release-driven-deploys.md).
+The skills ship no plugin, package, or install script. `npx skills` reads the `skills/` folders directly; copying a folder still works.
 
 ## Setup
 
 Run `/oms-setup` once per repository. It writes `docs/agents/*.md` and the `## Agent skills` block in `AGENTS.md` or `CLAUDE.md`; the engineering skills read that configuration.
 
-## Docs site
-
-The public site is a VitePress build of `docs/`, published at <https://mahdifatehi1996.github.io/OMS/>. To preview it locally with Node 22:
-
-```bash
-cd docs
-npm ci
-npm run dev
-```
-
-`npm run build` writes the static site to `docs/.vitepress/dist`. The footer shows the version the site was built from, or `dev` outside a release build; set `OMS_VERSION=v0.1.0` before `npm run build` to preview a release.
-
-### Releases
+## Releases
 
 PR titles and squash-merge titles follow conventional commits: `type(scope): summary`. The type decides the version bump, so use `feat:` for a feature, `fix:` for a bug fix, and `feat!:` or a `BREAKING CHANGE:` footer for a breaking change. Types such as `docs:`, `chore:`, `test:`, and `refactor:` do not trigger a release by themselves. There is no commitlint dependency and no commit hook; review enforces the convention.
 
 Release Please runs on every push to `main` and keeps a release PR up to date with the next semver version and `CHANGELOG.md`. Merging that PR publishes the tag and GitHub release; the first release is `0.1.0`.
-
-GitHub suppresses workflow runs for events created with `GITHUB_TOKEN`, so the release Release Please publishes does not trigger **Deploy site** through its `release: published` trigger. The Release Please workflow therefore dispatches **Deploy site** with the new tag. The `release: published` trigger still covers releases published by a human or by a token other than `GITHUB_TOKEN`.
-
-**Deploy site** installs, tests, builds, uploads the Pages artifact, and deploys. It resolves the version from the triggering release tag, then the optional `version` input on manual dispatch, then the latest published release, and finally `dev`. The site displays that version, and `/changelog` links to the release notes. Superseded deploys are cancelled. There are no pull-request preview deployments.
-
-To redeploy without cutting a new release, run **Actions → Deploy site → Run workflow**. Leave `version` empty to build the latest published release, or enter a tag such as `v0.1.0` to build that release; it falls back to `dev` when no release exists.
-
-### Repository settings
-
-Once per repository:
-
-- **Settings → Pages → Build and deployment → Source**: **GitHub Actions**.
-- **Settings → Actions → General → Workflow permissions**: allow GitHub Actions to **create and approve pull requests**, so Release Please can open and update its PR with `GITHUB_TOKEN`.
 
 ## Workflow
 
