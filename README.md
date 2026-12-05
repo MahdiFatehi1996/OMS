@@ -71,12 +71,6 @@ The skills ship no plugin, package, or install script. `npx skills` reads the `s
 
 Run `/oms-setup` once per repository. It writes `docs/agents/*.md` and the `## Agent skills` block in `AGENTS.md` or `CLAUDE.md`; the engineering skills read that configuration.
 
-## Releases
-
-PR titles and squash-merge titles follow conventional commits: `type(scope): summary`. The type decides the version bump, so use `feat:` for a feature, `fix:` for a bug fix, and `feat!:` or a `BREAKING CHANGE:` footer for a breaking change. Types such as `docs:`, `chore:`, `test:`, and `refactor:` do not trigger a release by themselves. There is no commitlint dependency and no commit hook; review enforces the convention.
-
-Release Please runs on every push to `main` and keeps a release PR up to date with the next semver version and `CHANGELOG.md`. Merging that PR publishes the tag and GitHub release; the first release is `0.1.0`.
-
 ## Workflow
 
 `oms-documented-interview` → `oms-spec` → `oms-tickets` → `oms-build` (solo or swarm) → `oms-review` → optional `oms-perfect-docs` + `oms-perfect-comments` → `oms-retro`
