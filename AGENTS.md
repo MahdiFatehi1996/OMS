@@ -26,3 +26,7 @@ Five canonical labels: needs-triage, needs-info, ready-for-agent, ready-for-huma
 ### Domain docs
 
 Single-context: root GLOSSARY.md + docs/adr/. See `docs/agents/domain.md`.
+
+### Branch protection
+
+`main` takes no direct push from anyone: changes land through a PR with a green `Site check` (`build`). See `docs/agents/branch-protection.md`.
