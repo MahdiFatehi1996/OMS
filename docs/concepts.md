@@ -1,11 +1,6 @@
----
-title: Concepts
-description: The vocabulary behind OMS — skill, harness, invocation, workflow, phase, gate, and tracker — plus answers to common objections.
----
-
 # Concepts
 
-OMS is a set of skills for coding agents, arranged as one workflow. These are the terms the site, the README, and the skills themselves use.
+OMS is a set of skills for coding agents, arranged as one workflow. These are the terms the README, these docs, and the skills themselves use.
 
 ## Vocabulary
 
@@ -15,7 +10,7 @@ A folder containing a `SKILL.md`, discovered by a harness. The folder name and t
 
 ### Harness
 
-The agent runtime that discovers and invokes skills, such as Claude Code, Codex, omp, Cursor, or Grok. Each harness reads its own skills directory; the [install page](/install) lists the paths.
+The agent runtime that discovers and invokes skills, such as Claude Code, Codex, omp, Cursor, or Grok. Each harness reads its own skills directory; the [install page](install.md) lists the paths.
 
 ### User-invoked
 
@@ -31,7 +26,7 @@ Avoid "auto skill".
 
 ### Workflow
 
-The main path through the skills: `oms-documented-interview` → `oms-spec` → `oms-tickets` → `oms-build` (solo or swarm) → `oms-review` → optional polish → `oms-retro`. The user-invoked [`oms`](/skills/oms) skill walks it one phase at a time, and every phase ends at its own boundary.
+The main path through the skills: `oms-documented-interview` → `oms-spec` → `oms-tickets` → `oms-build` (solo or swarm) → `oms-review` → optional polish → `oms-retro`. The user-invoked [`oms`](../skills/oms/SKILL.md) skill walks it one phase at a time, and every phase ends at its own boundary.
 
 ### Phase
 
@@ -51,7 +46,7 @@ Avoid "backlog".
 
 ### Is OMS a plugin?
 
-No. OMS has no plugin manifest, package, or install script. A skill is a folder containing a `SKILL.md`; `npx skills` reads the repository's `skills/` folders directly, and you can copy a folder by hand. See [Install](/install).
+No. OMS has no plugin manifest, package, or install script. A skill is a folder containing a `SKILL.md`; `npx skills` reads the repository's `skills/` folders directly, and you can copy a folder by hand. See [Install](install.md).
 
 ### How do updates work?
 
@@ -59,8 +54,8 @@ No. OMS has no plugin manifest, package, or install script. A skill is a folder 
 
 ### Must I install every skill?
 
-No. Each phase skill runs on its own, so install the ones you will use. Install [`oms`](/skills/oms) when you want the coordinator to walk the workflow, and the phase skills it names for the phases you want to run. `--skill <name>` installs one at a time; the [catalogue](/skills/) lists them all.
+No. Each phase skill runs on its own, so install the ones you will use. Install [`oms`](../skills/oms/SKILL.md) when you want the coordinator to walk the workflow, and the phase skills it names for the phases you want to run. `--skill <name>` installs one at a time; the [catalogue](../README.md#reference) lists them all.
 
 ### What do I run first?
 
-Run [`/oms-setup`](/skills/oms-setup) once per repository, then [`/oms`](/skills/oms) to walk the workflow. If you only want to build one ticket, [`/oms-build`](/skills/oms-build) runs without the earlier phases.
+Run [`/oms-setup`](../skills/oms-setup/SKILL.md) once per repository, then [`/oms`](../skills/oms/SKILL.md) to walk the workflow. If you only want to build one ticket, [`/oms-build`](../skills/oms-build/SKILL.md) runs without the earlier phases.

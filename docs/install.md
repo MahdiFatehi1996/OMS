@@ -1,13 +1,8 @@
----
-title: Install
-description: Install the OMS skills with npx skills or by copying a skill folder into the directory your harness scans.
----
-
 # Install
 
 OMS is distributed as skill folders in the repository's `skills/` directory. A skill is a folder containing a `SKILL.md`. Install it with `npx skills`, or copy the folder into the directory your harness scans.
 
-Not sure what a harness is? [Concepts](/concepts) defines the terms.
+Not sure what a harness is? [Concepts](concepts.md) defines the terms.
 
 ## With npx skills
 
@@ -45,7 +40,7 @@ npx skills@latest add MahdiFatehi1996/OMS -g
 npx skills@latest add MahdiFatehi1996/OMS --skill oms-build
 ```
 
-Browse the [skill catalogue](/skills/) for the names.
+Browse the [skill reference](../README.md#reference) for the names.
 
 ## By copying
 
@@ -76,7 +71,7 @@ https://raw.githubusercontent.com/MahdiFatehi1996/OMS/main/skills/oms-build/SKIL
 
 ## There is no installer
 
-OMS ships no plugin, package, or install script. The skills are plain folders. `npx skills` reads the `skills/` folders directly, and copying a folder still works. The site under `docs/` has its own build toolchain; it is not part of installing a skill.
+OMS ships no plugin, package, or install script. The skills are plain folders. `npx skills` reads the `skills/` folders directly, and copying a folder still works. The `docs/` folder is plain Markdown; it is not part of installing a skill.
 
 ## Updates
 
@@ -86,4 +81,4 @@ OMS ships no plugin, package, or install script. The skills are plain folders. `
 
 ## Next
 
-Run [`/oms-setup`](/skills/oms-setup) once per repository, then start the [workflow](/skills/oms) with `/oms`. The [concepts page](/concepts) explains phases and gates.
+Run [`/oms-setup`](../skills/oms-setup/SKILL.md) once per repository, then start the [workflow](../skills/oms/SKILL.md) with `/oms`. The [concepts page](concepts.md) explains phases and gates.
