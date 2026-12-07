@@ -44,6 +44,8 @@ Wait for the answers. Put the questions through the interactive question capabil
 - **Solo** — commit to the chosen branch. With a PR, the branch must differ from the base: when the current branch is the base, a new branch is required. Write the body with the Skill tool `oms-pr`, then open the PR from that branch with the tracker's PR operation.
 - **Swarm** — the chosen branch is the integration branch: cut it from HEAD when new, use it as it stands when current. With a PR, open a draft after the first merge (a branch with no commits ahead of the base cannot open one), using a body from `oms-pr`, marked as closing the spec and its tickets; mark it ready after review. If the current branch is a shared or protected one, name that risk once, then follow the user's choice.
 
+**The merge is the user's.** Both modes end at a committed branch, or at a PR marked ready for review. Never merge or queue auto-merge on your own; if the user asks for it, that is an explicit instruction for this session.
+
 ## Quality gates (ub-mode)
 
 These gates govern how you write the code in either mode; the mode procedures are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them. The `crapper`, `dryer`, and `mutator` tools are optional and recommended; use them when the project has them installed.
@@ -141,6 +143,6 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 
 When the ticket (solo) or the integration branch (swarm) is built, reviewed, and reported, stop and ask once, naming the best next step:
 
-> Build complete: <what landed> on `<branch>`. Best next step: `oms-perfect-docs` where the change touches a docs site or public exports; you run `/oms-perfect-comments` yourself where it added or changed comments; then you run `/oms-retro` yourself in this session if the effort is done; otherwise you run `/oms-build` yourself on the next ready ticket from a clean context. Run the polish, `/oms-retro`, start the next ticket, or stop?
+> Build complete: <what landed> on `<branch>`, ready for your merge. Best next step: `oms-perfect-docs` where the change touches a docs site or public exports; you run `/oms-perfect-comments` yourself where it added or changed comments; then you run `/oms-retro` yourself in this session if the effort is done; otherwise you run `/oms-build` yourself on the next ready ticket from a clean context. Run the polish, `/oms-retro`, start the next ticket, or stop?
 
 Put it through the interactive question capability when available, and wait. Call `oms-perfect-docs` yourself if the user picks it; you cannot invoke the user-invoked skills: print the exact command for `/oms-perfect-comments`, `/oms-retro`, or `/oms-build` and tell the user to run it themselves.
