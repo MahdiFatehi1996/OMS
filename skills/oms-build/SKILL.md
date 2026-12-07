@@ -117,6 +117,7 @@ These gates govern how you write the code in either mode; the mode procedures ar
 - **Guard the context window.** Keep the main thread small. Send the bulk elsewhere, and keep the summary.
 - **Worktree cleanup.** Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk. Uncommitted work waits for a decision.
 - **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. Push the branch you worked on at the end.
+- **Branch lifetime.** A branch outlives the merge. The PR host deletes a merged PR's remote head branch only when the repo enables it; nothing deletes local branches, worktrees, or branches that never had a PR. The closing gate names what remains and offers to remove it.
 
 ## Track the work
 
@@ -142,5 +143,7 @@ Work one ticket at a time. If the input is a spec or a ticket set, state the tic
 When the ticket (solo) or the integration branch (swarm) is built, reviewed, and reported, stop and ask once, naming the best next step:
 
 > Build complete: <what landed> on `<branch>`. Best next step: `oms-perfect-docs` where the change touches a docs site or public exports; you run `/oms-perfect-comments` yourself where it added or changed comments; then you run `/oms-retro` yourself in this session if the effort is done; otherwise you run `/oms-build` yourself on the next ready ticket from a clean context. Run the polish, `/oms-retro`, start the next ticket, or stop?
+
+Name the branch and where it ends up. When the user chose no PR, or the tracker doc reports head-branch deletion off, add one line to that question: the branch stays after the merge, and they can ask for `<branch>` to be deleted locally and on the remote once it is merged. Delete only after they confirm the merge. A squash or rebase merge leaves the branch tip outside the base's ancestry, so `git branch -d` refuses even though the work landed: check the PR's merged state, then use `-D`.
 
 Put it through the interactive question capability when available, and wait. Call `oms-perfect-docs` yourself if the user picks it; you cannot invoke the user-invoked skills: print the exact command for `/oms-perfect-comments`, `/oms-retro`, or `/oms-build` and tell the user to run it themselves.

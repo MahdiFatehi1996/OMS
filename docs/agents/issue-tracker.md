@@ -30,6 +30,15 @@ When set to `yes`, PRs run through the same labels and states as issues, using t
 
 GitHub shares one number space across issues and PRs, so a bare `#42` may be either: resolve with `gh pr view 42` and fall back to `gh issue view 42`.
 
+## Branch cleanup
+
+**Delete head branches on merge: yes.** _(Set to `no` when the repo keeps merged PR branches, or the host setting is out of reach; `/oms-build` reads this flag.)_
+
+- **Read**: `gh api repos/{owner}/{repo} --jq .delete_branch_on_merge`
+- **Enable**: `gh api --method PATCH repos/{owner}/{repo} -F delete_branch_on_merge=true`
+
+The host removes the remote head branch of a merged PR. Local branches, worktrees, and branches with no PR are untouched; ask an agent to delete those once the merge is confirmed.
+
 ## When a skill says "publish to the issue tracker"
 
 Create a GitHub issue.

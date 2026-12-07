@@ -50,6 +50,8 @@ Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templ
 
 A GitHub or GitLab tracker needs a reachable repo. When the user picks one and no `git remote` points at that host, get the repo URL from them and wire it up (`git init` if needed, `git remote add origin <url>`) before going further. Done when `gh repo view` / `glab repo view` prints the project from inside this directory; if it can't, stop and tell the user what's missing.
 
+**Branch cleanup (GitHub only).** Read the repo setting with `gh api repos/{owner}/{repo} --jq .delete_branch_on_merge`, then ask once: enable automatic deletion of a merged PR's head branch? Recommend **yes** when the repo is the user's own, because it removes the remote branch of every merged PR, not just this workflow's; recommend **no** on a shared or upstream repo, where the setting belongs to someone else. Enable it with `gh api --method PATCH repos/{owner}/{repo} -F delete_branch_on_merge=true`; if that fails for want of admin, say so and record it as off. Record the answer as the `Delete head branches on merge` flag in `docs/agents/issue-tracker.md`. The setting covers remote PR head branches only: local branches, worktrees, and branches without a PR stay until someone deletes them.
+
 **Section B: Triage label vocabulary.** Skip this section entirely if the `oms-triage` skill isn't installed (exploration told you), since an uninstalled skill needs no labels.
 
 If it is installed, ask exactly one question:
