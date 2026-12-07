@@ -24,7 +24,7 @@ State the goal in one sentence. If the effort plainly exceeds one session's cont
 | 1. Interview | `oms-structured-interview` + `oms-domain` | shared understanding, GLOSSARY/ADR updates |
 | 2. Spec | `/oms-spec` | spec on the tracker |
 | 3. Tickets | `/oms-tickets` | tracer-bullet tickets with blocking edges |
-| 4. Build | `/oms-build` | code on a branch, solo or as a swarm |
+| 4. Build | `/oms-build` | code on a branch, solo or as a swarm; the user merges |
 | 5. Review | `oms-review` | Standards + Spec findings, fixed |
 | 6. Polish (optional) | `oms-perfect-docs` + `/oms-perfect-comments` | docs site at target, comments audited |
 | 7. Retro | `/oms-retro` | environment improvements |
