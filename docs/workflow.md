@@ -1,17 +1,12 @@
----
-title: Workflow
-description: The OMS phase sequence — what each phase produces, who starts it, and where the agent stops.
----
-
 # Workflow
 
 OMS is built around one path: **interview → spec → tickets → build → review → optional polish → retro**. Seven phases, one of them optional. Each phase is a skill of its own, so you can call any one directly; `/oms` is the optional coordinator that walks them in order.
 
 ## Set up first
 
-Run [`/oms-setup`](/skills/oms-setup) once before your first workflow. It is **user-invoked** (`disable-model-invocation: true`) and writes the per-repo configuration the phases assume: the issue tracker to publish to (GitHub Issues, GitLab Issues, or local markdown), the triage label vocabulary, and where `GLOSSARY.md` and ADRs live. `/oms` reads that configuration at intake; if the repo is not configured, it tells you to run `/oms-setup` and stops.
+Run [`/oms-setup`](../skills/oms-setup/SKILL.md) once before your first workflow. It is **user-invoked** (`disable-model-invocation: true`) and writes the per-repo configuration the phases assume: the issue tracker to publish to (GitHub Issues, GitLab Issues, or local markdown), the triage label vocabulary, and where `GLOSSARY.md` and ADRs live. `/oms` reads that configuration at intake; if the repo is not configured, it tells you to run `/oms-setup` and stops.
 
-Not sure which skill fits your situation? [`/oms-help`](/skills/oms-help) is a **user-invoked** router over the whole catalogue. It is not a phase; it points you at the right one.
+Not sure which skill fits your situation? [`/oms-help`](../skills/oms-help/SKILL.md) is a **user-invoked** router over the whole catalogue. It is not a phase; it points you at the right one.
 
 ## The boundary rule
 
@@ -26,7 +21,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Interview
 
-**Skill:** [`/oms-documented-interview`](/skills/oms-documented-interview) — **user-invoked** (`disable-model-invocation: true`).
+**Skill:** [`/oms-documented-interview`](../skills/oms-documented-interview/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
 **Produces:** a shared understanding of the problem and the design, plus updates to `GLOSSARY.md` and ADRs as decisions land. It runs the model-invoked `oms-structured-interview` and `oms-domain` primitives; `/oms` calls those same primitives directly when it drives the interview.
 
@@ -36,7 +31,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Spec
 
-**Skill:** [`/oms-spec`](/skills/oms-spec) — **user-invoked** (`disable-model-invocation: true`).
+**Skill:** [`/oms-spec`](../skills/oms-spec/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
 **Produces:** a spec published to the project tracker, with the problem, solution, user stories, implementation decisions, testing decisions, and out of scope, labelled `ready-for-agent`. It synthesizes the conversation — it does not interview you again.
 
@@ -46,7 +41,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Tickets
 
-**Skill:** [`/oms-tickets`](/skills/oms-tickets) — **user-invoked** (`disable-model-invocation: true`).
+**Skill:** [`/oms-tickets`](../skills/oms-tickets/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
 **Produces:** tracer-bullet tickets, each declaring its blocking edges — native blocking links on a real tracker, or one file per ticket under `.scratch/<feature-slug>/issues/` on a local one. A ticket is a vertical slice that can land green.
 
@@ -56,7 +51,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Build
 
-**Skill:** [`/oms-build`](/skills/oms-build) — **user-invoked** (`disable-model-invocation: true`).
+**Skill:** [`/oms-build`](../skills/oms-build/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
 **Produces:** code committed on a branch, built test-first under the ub-mode quality gates, with an optional pull request. It always asks before the first edit: **solo** or **swarm**, which branch, and whether to open a PR. Solo builds one ticket in the current context; swarm builds every ticket in the graph on one integration branch with an implementer subagent per ready ticket.
 
@@ -68,7 +63,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Review
 
-**Skill:** [`oms-review`](/skills/oms-review) — **model-invoked** (no `disable-model-invocation`).
+**Skill:** [`oms-review`](../skills/oms-review/SKILL.md) — **model-invoked** (no `disable-model-invocation`).
 
 **Produces:** a two-axis review of the changes since a fixed point you supply — **Standards** (does the code follow this repo's documented standards?) and **Spec** (does it match the originating issue or spec?) — run by parallel sub-agents and reported side by side, then fixed. Pass the fixed point on its own, and it asks for one.
 
@@ -78,7 +73,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Polish (optional)
 
-**Skills:** [`oms-perfect-docs`](/skills/oms-perfect-docs) — **model-invoked**; [`/oms-perfect-comments`](/skills/oms-perfect-comments) — **user-invoked** (`disable-model-invocation: true`).
+**Skills:** [`oms-perfect-docs`](../skills/oms-perfect-docs/SKILL.md) — **model-invoked**; [`/oms-perfect-comments`](../skills/oms-perfect-comments/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
 **Produces:** a docs site measured against its target state, with checked examples and links and redirects for moved URLs; and an audited comment set with tautologies and stale notes deleted, decisions moved to ADRs, and a ratchet left in place.
 
@@ -88,7 +83,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## Retro
 
-**Skill:** [`/oms-retro`](/skills/oms-retro) — **user-invoked** (`disable-model-invocation: true`).
+**Skill:** [`/oms-retro`](../skills/oms-retro/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
 **Produces:** candidates for improving the agent's environment, not the code — navigation pointers, automated checks, coding standards, steering files, and tool economy — after reading the session's primary sources.
 
@@ -98,7 +93,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 ## The coordinator
 
-[`/oms`](/skills/oms) is **user-invoked** (`disable-model-invocation: true`) and optional. It owns no procedure of its own: it does the intake check, runs the phase skills in order, and holds each boundary for you.
+[`/oms`](../skills/oms/SKILL.md) is **user-invoked** (`disable-model-invocation: true`) and optional. It owns no procedure of its own: it does the intake check, runs the phase skills in order, and holds each boundary for you.
 
 - At the end of each phase it prints a checkpoint of at most three lines — what is settled, what the next phase will do, and what would change if you chose differently — then asks continue, adjust, or stop through the harness's interactive form, or plain text when there is none.
 - When the next phase is user-invoked, a yes does not run it: it prints the exact command and waits for you to report back. It never simulates a phase or writes its artifact.

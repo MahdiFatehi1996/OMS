@@ -4,7 +4,7 @@
 
 OMS gives an agent a disciplined way to do real engineering: sharpen the problem, write the spec, slice it into tickets, build test-first under quality gates, review, polish, and retro. One coordinator sequences the path, and every phase also runs on its own.
 
-[Documentation](https://mahdifatehi1996.github.io/OMS/)
+[Documentation](./docs/index.md)
 
 ## Why OMS
 

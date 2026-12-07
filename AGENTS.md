@@ -10,7 +10,7 @@ A public collection of agent skills. `README.md` is the catalogue and the instal
 - **Dependencies are tool calls, not paths.** Another skill is reached with `Call the Skill tool with "name"` (twice, for two names). Never link into another skill's folder.
 - **Self-contained.** Assets, templates, and formats live inside the skill's own folder.
 - **ub-mode lives once.** The quality gates live in `skills/oms-build/SKILL.md`; `skills/oms-build/SWARM.md` points at them, so edit the gates in one place.
-- **No packaging layer for skills.** No plugin manifests, no root `package.json`, no install script. Installation is a folder copy or `npx skills`. The docs site is the sole exception: it carries its own manifest and lockfile under `docs/` (ADR-0006).
+- **No packaging layer for skills.** No plugin manifests, no root `package.json`, no install script. Installation is a folder copy or `npx skills`.
 - **Attribution is a file.** `LICENSE`, `NOTICE`, and `UPSTREAM.md` record provenance; update them when vendoring or replacing an upstream skill.
 
 ## Agent skills
