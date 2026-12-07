@@ -63,7 +63,7 @@ Not feature work, just upkeep.
 
 - **`/oms-improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main workflow at `/oms-documented-interview`. It's the survey that finds the candidates; **`/oms-codebase-design`** (below) is the bench you design the chosen one on.
 - **`/oms-perfect-docs`** takes a library's docs site to its target state: quick starts first, then Learn, Guides and Reference, every export covered, every example checked against the source, and every moved URL redirected. Reach for it when the docs have drifted from the code, or as the optional polish after `/oms-review`.
-- **`/oms-perfect-comments`** audits the comments themselves: delete tautologies and stale notes, turn excuses into issues, move durable decisions into ADRs, and keep the **contract** comments code cannot replace. It finishes with a ratchet so new comments must earn their place, and leaves a repo-local `/delete-comment` skill for the next pass. Reach for it when comments have become narration, or when a codebase has never had a comment policy.
+- **`/oms-perfect-comments`** audits the comments themselves: delete tautologies and stale notes, turn excuses into issues, move durable decisions into ADRs, and keep the **contract** comments code cannot replace. It finishes with a ratchet so new comments must earn their place, and leaves a repo-local `/oms-delete-comment` skill so later scoped passes start from the repository's settings instead of rerunning the whole audit. Reach for it when comments have become narration, or when a codebase has never gated its comments.
 
 ## Vocabulary underneath
 
