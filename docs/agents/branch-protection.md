@@ -36,6 +36,17 @@ Notes:
 - **Only `build` is required.** `Release Please` runs on pushes to `main`
   only, so it can never appear on a pull request and cannot be required.
 
+### Record: auto-merge enabled (2026-12-07)
+
+`allow_auto_merge` was flipped on through the repository API (Settings →
+General → Pull Requests → "Allow auto-merge"). Before it, `gh pr merge
+--auto` was rejected with `Auto merge is not allowed for this repository
+(enablePullRequestAutoMerge)`, so every merge needed a hand-rolled
+watch-and-merge loop. With it on, `gh pr merge <n> --auto` queues the merge
+and GitHub merges the pull request itself once the required `build` check
+goes green. The required check stays the gate; nothing in the rule above
+changed.
+
 ## Rollout order (if the rule is ever recreated)
 
 1. The CI workflows must exist on `main` and have run at least once there;
