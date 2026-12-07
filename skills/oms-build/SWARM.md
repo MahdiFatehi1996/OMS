@@ -40,4 +40,4 @@ Every implementer works under the gates in `SKILL.md`. Read that section and pas
 
 8. If the user chose a PR, comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 
-9. Clean up all **implementer subagent** worktrees and their local branches; each was merged into the integration branch. Leave the integration branch and any pushed implementer branch alone: the remote copy belongs to the PR host or the user. Then stop at the closing gate in `SKILL.md`: do not start `/oms-retro` or a new effort on your own.
+9. Clean up all **implementer subagent** worktrees. Then stop at the closing gate in `SKILL.md`: do not start `/oms-retro` or a new effort on your own.
