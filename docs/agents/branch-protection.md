@@ -5,55 +5,80 @@ administrators, so the maintainer has no bypass either; it blocks force pushes
 and branch deletion. Required approvals are off: nobody can approve their own
 PR on a solo repository.
 
-No status check currently gates `main`. The last one was the `Site check`
-workflow's `build` job, cleared when the public docs site was removed
-(ADR-0008). Re-add a check once a workflow runs green on `main` at least once.
-
-## Applied 2026-12-06
+## Applied 2026-12-07
 
 | Setting | Value |
 | --- | --- |
 | Require a pull request | on |
-| Required checks | `build` (the `Site check` job) |
+| Required checks | `skills` (the `Skills check` workflow's job) |
 | Required approvals | none |
 | Include administrators | on |
 | Force pushes / deletions | off |
 | Linear history | not required |
 
-Notes:
+The `skills` check runs `scripts/check_skills.py`: one skill per folder, folder
+name equals the frontmatter `name`, no nested `SKILL.md`, and
+`agents/openai.yaml` mirrors the invocation choice.
 
-- **Include administrators: on.** A direct push fails with
-  `GH006: Protected branch update failed` (verified with a throwaway push).
-- **Required approvals: none.** A required approval cannot be self-served on
-  a solo repo; the status check was the gate.
-- **No paths filter on pull requests.** `site-check.yml` ran on every pull
-  request because a release-please PR changes only `CHANGELOG.md` and version
-  files; a paths-filtered required check would never report and the PR could
-  never merge.
+### History
 
-### Record: auto-merge enabled (2026-12-07)
+- **2026-12-06: first rule.** Required check `build` from `Site check`, plus
+  the pull-request requirement with no approvals and administrators included.
+  A direct push fails with `GH006: Protected branch update failed`.
+- **2026-12-07: auto-merge enabled.** `gh pr merge <n> --auto` queues the
+  merge; the required check stays the gate.
+- **2026-12-07: docs site removed (ADR-0008).** `site-check.yml` and
+  `site-deploy.yml` were deleted and the dead `build` check cleared. For a
+  short window `main` had no required check.
+- **2026-12-07: skills check added.** `skills-check.yml` runs on every pull
+  request and on pushes to `main`; its `skills` job is the required check.
 
-`allow_auto_merge` was flipped on through the repository API. With it on,
-`gh pr merge <n> --auto` queues the merge and GitHub merges once the required
-checks go green. The checks stay the gate.
+## API commands
 
-### Record: the docs site and its required check are removed (2026-12-07)
+Add or change a required check without deleting the protection object:
 
-ADR-0008 removed the VitePress site, `site-check.yml`, and `site-deploy.yml`.
-The branch-protection API cannot keep a required check whose workflow no
-longer exists: every PR would stay blocked on an `Expected` check. The
-`build` check was cleared in the same change that deletes the workflow. The
-pull-request requirement, admin inclusion, and force-push and deletion blocks
-are unchanged.
+```bash
+gh api -X PATCH repos/MahdiFatehi1996/OMS/branches/main/protection/required_status_checks \
+  -F strict=false \
+  -f 'contexts[]=skills'
+```
 
-The repository now has no pull-request CI. When a workflow is added that should
-gate merges, let it run green on `main` once, read its observed check name from
-a pull request's Checks tab, and add it to the required checks in the same
-format as the history above.
+If that returns `Required status checks not enabled`, create the object with a
+full protection update instead:
+
+```bash
+gh api -X PUT repos/MahdiFatehi1996/OMS/branches/main/protection --input - <<'JSON'
+{
+  "required_status_checks": {"strict": false, "contexts": ["skills"]},
+  "enforce_admins": true,
+  "required_pull_request_reviews": {"required_approving_review_count": 0},
+  "restrictions": null,
+  "required_linear_history": false,
+  "allow_force_pushes": false,
+  "allow_deletions": false
+}
+JSON
+```
+
+Do **not** use `DELETE .../required_status_checks` to change a check: it removes
+the whole protection object. Never clear a required check to merge a PR. If the
+check has not appeared, diagnose the workflow first.
+
+## After renaming the repository
+
+GitHub's pull-request and push events can stop reaching Actions after a rename
+even though the workflows remain `active`. Before merging anything:
+
+1. Push a commit to a probe branch and open a PR.
+2. Confirm `gh run list --branch <branch>` and `gh pr checks <n>` show a run.
+3. If they do not, toggle Actions off and on
+   (`gh api -X PUT repos/OWNER/REPO/actions/permissions -F enabled=false`, then
+   `true`), push again, and wait for the event queue.
+4. Merge only after the required check runs green on the PR's head commit.
 
 ## Rollout order (if the rule is ever recreated)
 
-1. Merge the workflows to `main` and let them run at least once there; the
+1. Merge the workflow to `main` and let it run at least once there; the
    required-check picker only offers names GitHub has observed.
 2. Read the **actual check names** off a recent PR's Checks list — do not
    trust names written on this page.
