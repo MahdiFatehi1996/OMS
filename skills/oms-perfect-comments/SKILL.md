@@ -58,18 +58,18 @@ Do not ban comments globally. A blanket rule deletes legal headers and public AP
 
 ## 5. Leave a repeatable skill
 
-Write a project-local `delete-comment` skill into the repository's skills root so the next run starts from this repository's settings instead of rediscovering them.
+Write a project-local `oms-delete-comment` skill into the repository's skills root so the next run starts from this repository's settings instead of rediscovering them.
 
-- Use the root the repository already uses: `.claude/skills/`, `.codex/skills/`, `.agents/skills/`, `.cursor/skills/`, or `.grok/skills/`.
-- If no root exists, ask which harness the repository targets, through the harness's interactive question capability when available; plain text otherwise. If the user does not care, create `.agents/skills/delete-comment/` and say so.
-- Copy this procedure into `delete-comment/SKILL.md`. Replace the generic scope, exclusions, ADR path, tracker, and ratchet command with the values this run used.
-- Give it `name: delete-comment`, `disable-model-invocation: true`, and a one-line human-facing description.
+- Use the root the repository already uses: `.claude/skills/`, `.codex/skills/`, `.agents/skills/`, `.cursor/skills/`, `.grok/skills/`, or a plain `skills/`.
+- If no root exists, ask which harness the repository targets, through the harness's interactive question capability when available; plain text otherwise. If the user does not care, create `.agents/skills/oms-delete-comment/` and say so.
+- Copy this procedure into `oms-delete-comment/SKILL.md`. Replace the generic scope, exclusions, ADR path, tracker, and ratchet command with the values this run used. In the copy, replace this step with: "This file is the repository's snapshot. A scoped pass does not rewrite it; rerun `/oms-perfect-comments` to refresh it or to sweep the whole repository." Also drop the new-skill bullet from the copy's report step.
+- Give it `name: oms-delete-comment`, `disable-model-invocation: true`, and a one-line human-facing description.
 - Record the ratchet command and the path to its allowlist.
-- Add `agents/openai.yaml` with `allow_implicit_invocation: false` when the repository uses Codex.
+- Add `agents/openai.yaml` with `allow_implicit_invocation: false` when the repository uses Codex or its skill check expects one.
 
-The copy is a snapshot. Rerun `/oms-perfect-comments` to refresh it when the procedure or the repository settings change.
+The copy is a snapshot for later scoped passes: give it a path or diff and it starts from this repository's settings. Rerun `/oms-perfect-comments` only for a repo-wide sweep, or to refresh the copy when the procedure or the repository settings change.
 
-**Done when** the file exists in the repository's skills root, its name matches its folder, and its scope, exclusions, ADR path, tracker, and ratchet command match this run.
+**Done when** the file exists in the repository's skills root, its name matches its folder, it points back here instead of repeating this step, and its scope, exclusions, ADR path, tracker, and ratchet command match this run.
 
 ## 6. Verify and report
 
@@ -82,7 +82,7 @@ Report:
 - ADRs written, with paths,
 - comments kept as contracts, with the reason,
 - the ratchet check and its result,
-- the path to the new `delete-comment` skill,
+- the path to the new `oms-delete-comment` skill,
 - estimated lines removed, counted from the deleted comment lines. Label it an estimate.
 
 **Done when** the check path is green and every count in the report comes from the diff.

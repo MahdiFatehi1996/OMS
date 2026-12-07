@@ -114,7 +114,7 @@ Every skill name begins with `oms`, and each folder name equals its skill name. 
 | [`oms-build`](./skills/oms-build/SKILL.md)* | Build one ticket solo or the whole spec as a swarm, under the ub-mode gates; asks solo or swarm, which branch, and whether to open a PR |
 | [`oms-review`](./skills/oms-review/SKILL.md) | Standards and Spec review over a fixed point |
 | [`oms-perfect-docs`](./skills/oms-perfect-docs/SKILL.md) | Optional polish: take a docs site to its target state, with checks |
-| [`oms-perfect-comments`](./skills/oms-perfect-comments/SKILL.md)* | Optional polish: audit comments, ratchet the rest, leave a repo-local delete skill |
+| [`oms-perfect-comments`](./skills/oms-perfect-comments/SKILL.md)* | Optional polish: audit comments, ratchet the rest, leave a repo-local `oms-delete-comment` skill |
 | [`oms-retro`](./skills/oms-retro/SKILL.md)* | Retro the agent environment, not the code |
 | [`oms-tdd`](./skills/oms-tdd/SKILL.md) | Red-green-refactor reference |
 | [`oms-pr`](./skills/oms-pr/SKILL.md) | PR body with the smallest useful evidence |
