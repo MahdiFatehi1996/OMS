@@ -17,4 +17,5 @@ tickets, gated build, review, optional polish, and retro. The
 - [Decision records](adr/) — why the repository is shaped this way.
 - [Changelog](../CHANGELOG.md) — release history.
 - [Upstream notes](../UPSTREAM.md) — provenance and renamed skills.
-- [Contributing](../AGENTS.md) — the repo contract for working on the skills.
+- [Contributing](../CONTRIBUTING.md) — where issues, ideas, and PRs go.
+- [AGENTS.md](../AGENTS.md) — the repo contract for working on the skills.
