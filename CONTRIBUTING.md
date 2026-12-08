@@ -13,7 +13,9 @@ first.
 | An idea for a new skill, or a skill to donate | [Discussions](https://github.com/MahdiFatehi1996/OMS/discussions), after you read [`SCOPE.md`](./SCOPE.md) |
 
 Pull requests are open to collaborators only, so describe the fix in an issue
-instead. Merges to `main` require the `skills` check and an approving review
+instead. PRs from authors without push access are closed automatically; the
+issue is where the fix gets designed. Merges to `main` require the `skills`
+check and an approving review
 from a collaborator; see
 [`docs/agents/branch-protection.md`](./docs/agents/branch-protection.md).
 
