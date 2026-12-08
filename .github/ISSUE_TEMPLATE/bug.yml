@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in a skill does not work as written.
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [SCOPE.md](https://github.com/MahdiFatehi1996/OMS/blob/main/SCOPE.md) first.
+        One problem per issue. The steps that show the problem come before any
+        analysis. Describe the problem; the fix is ours to design.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill misbehaved?
+      options:
+        - oms
+        - oms-ad-hoc-interview
+        - oms-build
+        - oms-codebase-design
+        - oms-diagnose
+        - oms-documented-interview
+        - oms-domain
+        - oms-handoff
+        - oms-help
+        - oms-improve-codebase-architecture
+        - oms-perfect-comments
+        - oms-perfect-docs
+        - oms-pr
+        - oms-prototype
+        - oms-questionnaire
+        - oms-rephrase
+        - oms-research
+        - oms-retro
+        - oms-review
+        - oms-setup
+        - oms-spec
+        - oms-structured-interview
+        - oms-tdd
+        - oms-teach
+        - oms-tickets
+        - oms-triage
+        - oms-wayfinder
+        - oms-wizard
+        - oms-writing
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: What you ran, what the skill did, and what you expected it to do. Minimal is best.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Harness (Claude Code, Codex, Cursor, ...), OS, and anything else that matters.
+    validations:
+      required: false

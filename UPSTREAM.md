@@ -58,6 +58,7 @@ This is a standalone derivative, not a GitHub fork. The renames make automated u
 - **Optional polish phase added.** `oms` offers `oms-perfect-docs` and `oms-perfect-comments` once, after `oms-review` and its fixes and before `oms-retro`; either is skippable. See `docs/adr/0005-optional-polish-between-review-and-retro.md`.
 - **Prose renames.** Every `/old-name` trigger, `Skill tool` call, cross-skill reference, folder path, and Codex display name was rewritten to the prefixed name; attribution links to the smart-zone concept were kept.
 - **Repo conventions ported into this repo itself.** `oms-setup`'s output (tracker, labels, domain docs) is applied here so the repo's own `AGENTS.md` describes the same pipeline it ships.
+- **Contribution model adopted.** `CONTRIBUTING.md`, `SCOPE.md`, the `bug` and `idea` issue templates, and `triage-label.yml` follow [mattpocock/skills](https://github.com/mattpocock/skills)'s model: issues and Discussions are the public route, PRs are collaborators-only. Adapted to this repo: the skill dropdown lists the `oms` names, `SCOPE.md` encodes the no-packaging and self-contained rules, and PR routing points at the branch-protection doc.
 
 ## Syncing
 
