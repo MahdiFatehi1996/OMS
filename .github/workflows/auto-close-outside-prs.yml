@@ -1,0 +1,39 @@
+name: Close outside PRs
+
+# PRs are collaborators-only (CONTRIBUTING.md). Closes any PR whose author
+# has no push access, with a comment pointing at the issue route. Runs on
+# pull_request_target so the token has write access against this repo even
+# for fork PRs; the PR's code is never checked out.
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check author permission
+        id: perm
+        run: |
+          PERM=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission 2>/dev/null) || PERM=none
+          echo "permission=$PERM" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+      - name: Close with comment
+        if: steps.perm.outputs.permission != 'admin' && steps.perm.outputs.permission != 'write'
+        run: gh pr close "$NUMBER" --comment "$MESSAGE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          MESSAGE: >-
+            Thanks for the PR. Pull requests are open to collaborators only
+            (see [CONTRIBUTING.md](https://github.com/MahdiFatehi1996/OMS/blob/main/CONTRIBUTING.md));
+            describe the fix in an issue instead.
