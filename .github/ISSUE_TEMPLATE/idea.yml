@@ -1,0 +1,56 @@
+name: Idea or feedback
+description: A change to an existing skill, or a problem worth fixing that is not a plain bug.
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read [SCOPE.md](https://github.com/MahdiFatehi1996/OMS/blob/main/SCOPE.md) first.
+        One idea per issue. Short: if it does not fit on one screen, cut it.
+        No pasted specs, plans, or rewritten `SKILL.md` files — describe the
+        problem; the fix is ours to design.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: Which skill is this about? Pick "not skill-specific" for cross-cutting feedback.
+      options:
+        - not skill-specific
+        - oms
+        - oms-ad-hoc-interview
+        - oms-build
+        - oms-codebase-design
+        - oms-diagnose
+        - oms-documented-interview
+        - oms-domain
+        - oms-handoff
+        - oms-help
+        - oms-improve-codebase-architecture
+        - oms-perfect-comments
+        - oms-perfect-docs
+        - oms-pr
+        - oms-prototype
+        - oms-questionnaire
+        - oms-rephrase
+        - oms-research
+        - oms-retro
+        - oms-review
+        - oms-setup
+        - oms-spec
+        - oms-structured-interview
+        - oms-tdd
+        - oms-teach
+        - oms-tickets
+        - oms-triage
+        - oms-wayfinder
+        - oms-wizard
+        - oms-writing
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What does not work for you today, and what happens because of it.
+    validations:
+      required: true

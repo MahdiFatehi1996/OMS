@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or "how do I ...?"
+    url: https://github.com/MahdiFatehi1996/OMS/discussions
+    about: Ask in Discussions instead of opening an issue.
+  - name: Idea for a new skill, or a skill to donate
+    url: https://github.com/MahdiFatehi1996/OMS/discussions
+    about: Propose it in Discussions; issues here track problems with existing skills.
