@@ -1,9 +1,26 @@
 # Branch protection for `main`: maintainer provisioning
 
-Changes land on `main` through a pull request. The rule includes
-administrators, so the maintainer has no bypass either; it blocks force pushes
-and branch deletion. Required approvals are off: nobody can approve their own
-PR on a solo repository.
+Changes land on `main` through a pull request. Contributors other than the
+maintainer need a green `skills` check **and one approving review**; the
+maintainer bypasses review (administrators are not enforced) and self-merges as
+before. Force pushes and branch deletion stay blocked. Consequence of the
+bypass: the maintainer is also exempt from the PR requirement and the required
+check, so the PR flow is a convention for the maintainer, not an enforcement.
+
+## Applied 2026-12-08
+
+| Setting | Value |
+| --- | --- |
+| Require a pull request | on |
+| Required checks | `skills` (the `Skills check` workflow's job) |
+| Required approvals | 1 |
+| Include administrators | off (maintainer bypasses) |
+| Force pushes / deletions | off |
+| Linear history | not required |
+
+On 2026-12-08 the protection recorded on 2026-12-07 was found absent
+(`Branch not protected`); it had not survived the repository rename. The rule
+was recreated with the new approval policy above.
 
 ## Applied 2026-12-07
 
