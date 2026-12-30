@@ -48,7 +48,7 @@ Wait for the answers. Put the questions through the interactive question capabil
 
 ## Quality gates (ub-mode)
 
-These gates govern how you write the code in either mode; the mode procedures are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them.
+These gates govern how you write the code in either mode; the mode procedures are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them. They are authoring discipline, not a command to run the repository's heavy quality gates (coverage, CRAP, duplication, mutation) on every branch commit: the repo's hooks own those and run them at push or merge. Run the fast checks and targeted tests the repo documents while iterating.
 
 ### First make it work
 
@@ -115,7 +115,7 @@ These gates govern how you write the code in either mode; the mode procedures ar
 - **Keep a log.** Keep a log of every action you take and the reason you took it. Report that log on completion.
 - **Guard the context window.** Keep the main thread small. Send the bulk elsewhere, and keep the summary.
 - **Worktree cleanup.** Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk. Uncommitted work waits for a decision.
-- **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. Push the branch you worked on at the end.
+- **Commit and push.** Commit often, in small ordered commits. Each commit says why, what changed, and how you proved it. A branch commit does not need the repo's heavy quality gates; leave them to the push and merge hooks. Push the branch you worked on at the end.
 
 ## Track the work
 
@@ -131,7 +131,7 @@ Mark an item done as soon as its check is green: the ticket when its work lands 
 Work one ticket at a time. If the input is a spec or a ticket set, state the ticket you are taking before starting, then tell the user to clear the context before the next one.
 
 1. Call the Skill tool with "oms-tdd" where possible, at pre-agreed seams.
-2. Run typechecking regularly, single test files regularly, and the full test suite once at the end.
+2. Run typechecking and the repo's fast checks regularly, single test files regularly, and the full test suite once at the end if the repo's commit or push hooks do not already run it. Do not run the repo's heavy quality gates by hand for a branch commit; leave them to the push and merge hooks.
 3. Commit your work to the branch chosen in **Choose the branch and delivery**.
 4. Call the Skill tool with "oms-review" to review the work. Commit any fixes on top, then mark the review item done.
 5. If the user chose a PR, call the Skill tool with "oms-pr" to write the body, then open the PR from the chosen branch with the tracker's PR operation. Otherwise stop at the committed branch.

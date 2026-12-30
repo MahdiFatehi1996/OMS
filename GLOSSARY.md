@@ -63,7 +63,7 @@ The parallel mode of `oms-build` over a **ticket** graph: one integration branch
 The single-context mode of `oms-build`: one **ticket** built test-first by the current agent.
 
 **Quality gates**:
-The three ub-mode phases inlined in `oms-build`, shared by solo and swarm: first make it work, then make it right, then practice.
+The three ub-mode authoring phases inlined in `oms-build`, shared by solo and swarm: first make it work, then make it right, then practice. They are discipline for writing code, not a requirement to run the repo's heavy gates (for example coverage, CRAP, duplication or mutation) on every branch commit; the repo's hooks run those at push and merge.
 
 **Tracker**:
 The issue tracker configured by `oms-setup`: GitHub Issues, GitLab Issues, local markdown, or a described alternative.
