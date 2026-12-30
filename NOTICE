@@ -18,7 +18,7 @@ Every vendored skill was renamed or lightly edited. `skills/oms-build` also inli
 - Licence: MIT, Copyright (c) 2026 Robert C. Martin
 - Used: the quality-gate principles, inlined into `skills/oms-build/SKILL.md` and shared by its solo and swarm modes.
 
-The UML viewer and the companion `crapper`, `dryer`, and `mutator` tools are not included. They remain separate projects by the same author; the skills mention the tools only as optional accelerators.
+The UML viewer and companion tools are not included. They remain separate projects by the same author.
 
 ## pr
 
