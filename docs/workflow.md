@@ -53,7 +53,7 @@ Every phase below names its invocation type, taken from the skill's frontmatter:
 
 **Skill:** [`/oms-build`](../skills/oms-build/SKILL.md) — **user-invoked** (`disable-model-invocation: true`).
 
-**Produces:** code committed on a branch, built test-first under the ub-mode quality gates, with an optional pull request. It always asks before the first edit: **solo** or **swarm**, which branch, and whether to open a PR. Solo builds one ticket in the current context; swarm builds every ticket in the graph on one integration branch with an implementer subagent per ready ticket.
+**Produces:** code committed on a branch, built test-first under the ub-mode quality gates, with an optional pull request. The ub-mode gates are authoring discipline; the repo's own heavy quality gates (coverage, CRAP, duplication, mutation) stay with its push and merge hooks, not every branch commit. It always asks before the first edit: **solo** or **swarm**, which branch, and whether to open a PR. Solo builds one ticket in the current context; swarm builds every ticket in the graph on one integration branch with an implementer subagent per ready ticket.
 
 `/oms-build` stands alone. It needs none of the earlier skills or their output: give it a request, a pasted spec, a ticket reference, or tickets, and it starts from there.
 
