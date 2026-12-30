@@ -48,7 +48,7 @@ Wait for the answers. Put the questions through the interactive question capabil
 
 ## Quality gates (ub-mode)
 
-These gates govern how you write the code in either mode; the mode procedures are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them. The `crapper`, `dryer`, and `mutator` tools are optional and recommended; use them when the project has them installed.
+These gates govern how you write the code in either mode; the mode procedures are the mechanics. They are the reduced principles of Uncle Bob's `ub-mode` (MIT), inlined here so a build never runs without them.
 
 ### First make it work
 
@@ -108,9 +108,6 @@ These gates govern how you write the code in either mode; the mode procedures ar
 - **Fix root causes.** Reproduce it. Fix the cause. A guard that only hides the crash is not a fix.
 - **Sequence work into verifiable units.** Finish one small unit and check it. Then start the next.
 - **Test behavior, not implementation.** The test calls the code the way its user does and checks the result that user would see. If the test would still pass when every function returned nothing, throw it out.
-- **Crapper** (optional tool). Reduce each function under CRAP 10 by splitting it, by testing it, or both. Consider whether case statements are worth reducing.
-- **Dryer** (optional tool). Eliminate duplication that ranks 0.8 or above.
-- **Mutator** (optional tool). Cover the uncovered. Kill the survivors. Delete dead code.
 - **Refactoring.** Pin what the code does. Change the structure. Prove the behavior did not change.
 
 ### Practice
