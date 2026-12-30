@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/MahdiFatehi1996/OMS/compare/oms-v0.1.2...oms-v0.1.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **skills:** leave repo quality gates to push and merge hooks ([40c2e3c](https://github.com/MahdiFatehi1996/OMS/commit/40c2e3c49319191886a4a4ba2dd4a015c96dad34))
+* **skills:** leave repo quality gates to push and merge hooks ([1433cd0](https://github.com/MahdiFatehi1996/OMS/commit/1433cd0be5ce21a987da19d5cc7c811f2d1d6ad0))
+
 ## [0.1.2](https://github.com/MahdiFatehi1996/OMS/compare/oms-v0.1.1...oms-v0.1.2) (2026-12-30)
 
 
