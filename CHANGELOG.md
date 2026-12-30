@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/MahdiFatehi1996/OMS/compare/oms-v0.1.1...oms-v0.1.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **skills:** drop CRAP, dryer, and mutator gates from oms-build ([a00cb0c](https://github.com/MahdiFatehi1996/OMS/commit/a00cb0ca077fbb02b6e883f02535be167ece993b))
+* **skills:** drop CRAP, dryer, and mutator gates from oms-build ([6cccecf](https://github.com/MahdiFatehi1996/OMS/commit/6cccecfd1a8526ae7b35008d11333742467ede79))
+
 ## [0.1.1](https://github.com/MahdiFatehi1996/OMS/compare/oms-v0.1.0...oms-v0.1.1) (2026-12-04)
 
 
